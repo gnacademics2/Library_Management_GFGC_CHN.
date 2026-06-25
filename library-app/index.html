@@ -1,0 +1,1851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Library Manager</title>
+<meta name="theme-color" content="#7A2E2E" />
+<link rel="manifest" href="data:application/manifest+json;base64,eyJuYW1lIjoiTGlicmFyeSBNYW5hZ2VyIiwic2hvcnRfbmFtZSI6IkxpYnJhcnkiLCJkZXNjcmlwdGlvbiI6IkRhaWx5IGNhdGFsb2csIGNpcmN1bGF0aW9uLCBmaW5lcyBhbmQgcmVwb3J0cyBtYW5hZ2VyIGZvciB0aGUgY29sbGVnZSBsaWJyYXJ5Iiwic3RhcnRfdXJsIjoiLi9pbmRleC5odG1sIiwic2NvcGUiOiIuLyIsImRpc3BsYXkiOiJzdGFuZGFsb25lIiwib3JpZW50YXRpb24iOiJwb3J0cmFpdC1wcmltYXJ5IiwiYmFja2dyb3VuZF9jb2xvciI6IiNGQUY3RjAiLCJ0aGVtZV9jb2xvciI6IiM3QTJFMkUiLCJpY29ucyI6W3sic3JjIjoiZGF0YTppbWFnZS9wbmc7YmFzZTY0LGlWQk9SdzBLR2dvQUFBQU5TVWhFVWdBQUFNQUFBQURBQ0FZQUFBQlMzR3dIQUFBRWtrbEVRVlI0bk8zY1AyNGNaUnpINFEyaW9mRUpPTU1LS25kYnBFYmlBTFJKbVNwZHFyMEFWVXBvT1FCU2FncDNya0NjSVNkSWt6SVVFU1JHeXN5c2Q5Ni8zK2RwSWx1S1psN1A3N096RytlZEo2K094dzhIQ1BWVjZ4T0FsZ1JBTkFFUVRRQkVFd0RSQkVBMEFSQk5BRVFUQU5FRVFEUUJFRTBBUkJNQTBRUkFOQUVRVFFCRUV3RFJCRUEwQVJCTkFFUVRBTkVFUURRQkVFMEFSQk1BMFFSQU5BRVFUUUJFRXdEUkJFQTBBUkR0NjlZbk1JdlRzNXVxeDd2NzlWM1Y0ODNLSFlCb0F0akIrZjR1NHBnejhoWm9veDRIYnUyY3pyZW5TbWN5TGdGOHBzY2h2OGJTZXNUeFVWUUFzdzM0TmNUeDBYUUJHUExySmNVeFpBQ0d2SjNaUG5kMEdZQUJIOWRvZDQ5bUFSanlQRDNHNGZjQVJCTUEwUVJBTkFFUVRRQkVFd0RSQkVBMEFSQk5BRVFUQU5FRVFEUUJFRTBBUkJNQTBRUkFOQUd3dS9QdDZhZlc1N0JWbHp2QzZOdElBNzVHQUJkWXV2Q25aemUvMVR5WFVyWU85L24rYm9yMUN1QXpXeTcrbHk3OEg3LzhzUDhKRlhETkdtY1VGVURDeFU5WTQ1Nm1DU0R0MXIyMDNsbldXTU13QVhobGV5aHByU1VORThEaDRLS3p2MkYrRDJENEtXR1lBS0FFQVJCTkFFUVRBTkVFUURRQkVFMEFSQk1BMFFSQU5BRVFUUUJFRXdEUkJFQTBBUkJOQUVRVEFORUVRRFFCc0x1UkhwdzExSjdnMHE2NWNLTThHR3VrNGF4aG1BQnFYYmpIN2oxKzdJT3hYcjUrZS9qNXhiY1gvNzFyZmg3MlYzOHlUQUNIdzN3WDd1WHJ0Ly85ZVdrRXMvMHNXaG5tTThCc0YvenA4emNQdnY0M0J1b2FKb0NaL0gvNDE3NVBPUUtvYkczSVJWQ1hBQ3JhT3R3aXFFY0FGVHg5L3ViaW9SWkJIUUlvN0pwQkZrRjVBaWhvandFV1FWa0NLR1RQd1JWQk9RSW9vTVRBaXFBTUFleXM1S0NLWUg4QzJGR05BUlhCdmdTd2s1cURLWUw5Q0lCb0FpQ2FBSWdtQUtJSmdHZ0NJSm9BaURaTUFBbFBNMGhZWTIvRzJoUmZZVUJhN3oxT1dHTlBucnc2SGorME9QRDUvcTdGWVJmVmZ2VEs5OGZ2SG56L3o3Ly9Lbi9zVGg4dmM3NDlsVHFWUlVQZEFVcXI4Y3JZK20xT3dob3ZNY3huZ0Zra3ZQMFlhWTBDSUpvQWlDWUFvZ21BYUFJZ21nQ0lKZ0NpQ1lCb0FpQ2FBSWdtQUtJSmdHZ0NJSm9BaUNZQW9nbUFhQUlnMmpBQmpMVE43ckVTMXRpYm9mWUVydzNJU0Z2eHZpUmhqVDJaNXFrUVcxODlleHFnUzU4S01lSWF0MnIxVklocEF0aDB6QTBEVkhONFNqd1dwYmMxYmlXQUR0UWVubDZmQzlRaUVBRU1ZTyszSUMwQ1dOUHFiWllBSm5ISksyeVBBV3hSNGk3aXlYQ1RXTHZ3TS94VDUweHJIT2IzQUxQbzhRUG8za1phb3dDSUpnQ2lDWUJvQWlDYUFJZ21BS0lKZ0dnQ0lKb0FpQ1lBb2dtQWFBSWdtZ0NJSmdDaU5kc1BzTFFCWXRiTk11bGFiWHBaMHVXR21MVWZsRUQ2MWVPUUwra3lnRFh1SHUyTU51QnJoZ3hnaVRpdU45dVFMNWt1Z0NYZVduMlNOT1JMb2dKWU05dmR3NUN2RThCR1BjWmh3SzhuZ0IyVWZHdGx5TXRxOW1Bc0RvZmYzNzk3OFBXUDM5dzBPcE5jN2dBTkdmajIvRmNJb2dtQWFBSWdtZ0NJSmdDaUNZQm9BaUNhQUlnbUFLSUpnR2dDSUpvQWlDWUFvZ21BYUFJZ21nQ0lKZ0NpQ1lCb0FpQ2FBSWdtQUtJSmdHZ0NJSm9BaUNZQW9nbUFhQUlnbWdDSUpnQ2lDWUJvQWlEYVB3RWhVaStkNUZkeUFBQUFBRWxGVGtTdVFtQ0MiLCJzaXplcyI6IjE5MngxOTIiLCJ0eXBlIjoiaW1hZ2UvcG5nIiwicHVycG9zZSI6ImFueSJ9LHsic3JjIjoiZGF0YTppbWFnZS9wbmc7YmFzZTY0LGlWQk9SdzBLR2dvQUFBQU5TVWhFVWdBQUFnQUFBQUlBQ0FZQUFBRDBlTlQ2QUFBTldrbEVRVlI0bk8zY0xaS2MxeFdBNGJGS0pFUXJ5QnBVQ1JJYkVPeXFMRURVZ1VGbVJyT0JvRUNIZWdHcENqWVlKcFJVMXVBVm1BUTZ3T1ZFc3Y2NnA3K2ZlKy83UE1SbGExeTZQWFY4ejl2ZnRQWEZOeTlmL25RSEFLUThPL3NBQU1EeEJBQUFCQWtBQUFnU0FBQVFKQUFBSUVnQUFFQ1FBQUNBSUFFQUFFRUNBQUNDQkFBQUJBa0FBQWdTQUFBUUpBQUFJRWdBQUVDUUFBQ0FJQUVBQUVFQ0FBQ0NCQUFBQkFrQUFBZ1NBQUFRSkFBQUlFZ0FBRUNRQUFDQUlBRUFBRUVDQUFDQ0JBQUFCQWtBQUFnU0FBQVFKQUFBSUVnQUFFQ1FBQUNBSUFFQUFFRUNBQUNDQkFBQUJBa0FBQWdTQUFBUUpBQUFJRWdBQUVDUUFBQ0FJQUVBQUVFQ0FBQ0NCQUFBQkFrQUFBZ1NBQUFRSkFBQUlFZ0FBRUNRQUFDQUlBRUFBRUVDQUFDQ0JBQUFCQWtBQUFnU0FBQVFKQUFBSUVnQUFFQ1FBQUNBSUFFQUFFRUNBQUNDQkFBQUJBa0FBQWdTQUFBUUpBQUFJRWdBQUVDUUFBQ0FJQUVBQUVFQ0FBQ0NCQUFBQkFrQUFBZ1NBQUFRSkFBQUlFZ0FBRUNRQUFDQUlBRUFBRUVDQUFDQ0JBQUFCQWtBQUFnU0FBQVFKQUFBSUVnQUFFQ1FBQUNBSUFFQUFFRUNBQUNDQkFBQUJBa0FBQWdTQUFBUUpBQUFJT2o1MlFlQWt2dXZYcHg5aEtFOS91M0hzNDhBR1o0QUFFQ1FBQUNBSUFFQUFFRUNBQUNDQkFBd2pJYzNqMmNmQVRMOFh3Q3dvYzh0c08rLy9mS2drOHpyVTkvRGgxZjNCNTRFMWlZQTRFcmVwWjduYzk5N2dRQ1hFd0R3QVpiOG5EdzlnTXNKQUpJcytCNXhBTzhTQUN6TGt1ZFM0b0FpQWNEVUxIbjI1bk1IckVvQU1EeExucEY1ZXNDc0JBQ25zK0JabFRoZ1pBS0FRMWp5OEM1eHdOa0VBSnV4NUdFYlBuZkFFUVFBRjdQZ1lReWVIckFGQWNBN0xIbVltempnVWdJZ3lKS0hKbkhBMndUQWdpeDQ0Rm8rZDlBakFDWmx5UU5IOHZSZ1BRSmdZSlk4TUFOeE1DY0JjREpMSGxpWk9CaVhBTmlaQlEvd1lUNTNjQzRCc0FGTEhtQjduaDdzNjluWkJ3QUFqaWNBQUNCSUFBQkFrQUFBZ0NBQkFBQkJBZ0FBZ2dRQUFBUUpBQUFJRWdBQUVDUUFBQ0JJQUFCQWtBQUFnQ0FCQUFCQkFnQUFnZ1FBQUFRSkFBQUlFZ0FBRUNRQUFDQklBQUJBa0FBQWdDQUJBQUJCQWdBQWdnUUFBQVFKQUFBSUVnQUFFQ1FBQUNCSUFBQkFrQUFBZ0NBQkFBQkJBZ0FBZ2dRQUFBUUpBQUFJRWdBQUVDUUFBQ0JJQUFCQWtBQUFnQ0FCQUFCQkFnQUFnZ1FBQUFRSkFBQUlFZ0FBRUNRQUFMakt3NnY3MTJlZmdkczlQL3NBQUl6RGN1OFFBQUFCRmp1L0pnQmdaMjlmdlBkZnZmanV6TE93SnN1ZHB4QUE4RVF1WGZabXh0aVRBSUFQY1BHeXQ1Rm43T0hOb3lkVkFRS0FsSkV2WGRZdzhveFo3THhOQUxDTUdTN2U3Ny85OHV5amNJTVpaZ3d1SlFDWXdxZ1hyMHQzSFdhTUdnSEFxVWE5ZE8vdVhMeXJNR1B3WVFLQTNZeDY4YnAwMTJIRzRPa0VBRmNiOWRLOXUzUHhyc0tNd2Y0RUFPOXc4WEttcytmUGpGRWlBQ0xPdmxnL3hhWEwzc3dZdkU4QUxNQnlwOHlNd2RNSUFKN0VwY3ZlekJqc1N3RHdIaGN2WnpGN2NCd0JFT0p5QmVBWEFtQVJsanNBMTNoMjlnRzRuZVVQd0xVRUFBQUVDUUFBQ0JJQUFCQWtBQUFnU0FBQVFKQUFBSUFnQVFBQVFRSUFBSUlFQUFBRUNRQUFDQklBQUJBa0FBQWdTQUFBUUpBQUFJQWdBUUFBUVFJQUFJSUVBQUFFQ1FBQUNCSUFBQkFrQUFBZ1NBQUFRSkFBQUlBZ0FRQUFRUUlBQUlJRUFBQUVDUUFBQ0JJQUFCQWtBQUFnU0FBQVFKQUFBSUFnQVFBQVFRSUFBSUlFQUFBRUNRQUFDQklBQUJBa0FBQWdTQUFBUUpBQUFJQWdBUUFBUVFJQUFJSUVBQUFFQ1FBQUNCSUFBQkFrQUFBZ1NBQUFRSkFBQUlBZ0FRQUFRUUlBQUlJRUFBQlhlWGgxLy9yc00zQzc1MmNmQUZieXVZdngvcXNYM3gxMUZ0WmsrYklWQWNBeVhJenN6WXl4RWdIQUpseU03TTJNd2JZRXdBSmNqS3pDTE1OeEJBQnM3T0hONDBkL3p2Lzl0MThlZVpUUCt2cXZQOXo5NWMrL1Bmc1lYT2xUTXdhWEVnQXN4Y1Y0dWEvLytzUC8vaW9DTG1mR1dJVUFZRE11eG5uOHN2emYvdnNaSXNDTXdYWUV3Q0pjakZ6cTE4di83WDkrZGdTWVl6aU9Qd2hvQVM1Tkx2V3g1WC9wcndQckVBQVFjZWx5RndIUUlBQWc0QTkvK3NkVlh5OENZSDBDQUJaMzdmSy85ZDhENWlBQVlHRzNMbkVSQU9zU0FMQ29yWmEzQ0lBMUNRQlkwTlpMV3dUQWVnUUFMR2F2WlMwQ1lDMENBQmF5OTVJV0FiQU9BUUNMT0dvNWl3Qllnd0NBQlJ5OWxFVUF6RThBd09UT1dzWWlBT1ltQUdCaVp5L2hzMzkvNE9rRUFFeHFsT1U3eWptQTZ3Z0FtSkNsQzl4S0FNQmtSbHorSTU0SitEUUJBQk1aZWRHT2ZEYmdmUUlBSmpIRGdwM2hqTURQQkFCTVlLYkZPdE5ab1V3QXdPQm1YS2d6bmhscUJBQU1iT1pGT3ZQWm9VQUF3S0JXV0tBcnZBWllsUUNBQWEyME9GZDZMYkFTQVFDRFdYRmhydmlhWUhZQ0FBYXk4cUpjK2JYQmpBUUFES0t3SUF1dkVXWWhBR0FBcGNWWWVxMHdNZ0VBSnlzdXhPSnJodEVJQURoUmVSR1dYenVNUUFEQVNTeEEzd000a3dDQUUxaDgvK2Q3QWVjUUFIQXdDKzk5dmlkd1BBRUFCN0xvUHM3M0JvNGxBQUFnU0FBQVFKQUFBSUFnQVFBQVFRSUFBSUlFQUFBRUNRQUFDQklBQUJBa0FBQWdTQUFBUUpBQUFJQWdBUUFBUVFJQUFJSUVBQUFFQ1FBQUNCSUFBQkFrQUFBZ1NBQUFRSkFBQUlBZ0FRQUFRUUlBQUlJRXdBSWVYdDIvUHZzTXJNMk13WHFlbjMwQXRqSENCZjN3NXZHN3M4L0Fmc3dZckVVQXNCa0xncjJaTWRpT0FHQXBGZ1I3TTJPc1FnREF4aXdJOW1iRzJJSUFXTUFJL3lHT2NDR3hIek1HNnhFQWJNS0NZRzltRExZbEFGaUdCY0hlekJnckVRQ3dJUXVDdlpreHR1SVBBb0xGakxBZ1dKc1pXNE1BQUlBZ0FRQUFRUUlBQUlJRUFBQUVDUUFBQ0JJQUFCQWtBQUFnU0FBQVFKQUFBSUFnQVFBQVFRSUFBSUlFQUFBRUNRQUFDQklBQUJBa0FBQWdTQUFBUUpBQUFJQWdBUUFBUVFJQUFJSUVBQUFFQ1FBQUNCSUFBQkFrQUFBZ1NBQUFRSkFBQUlBZ0FRQUFRUUlBQUlJRUFBQUVDUUFBQ0JJQUFCQWtBQUFnU0FBQVFKQUFBSUFnQVFBQVFRSUFBSUlFQUFBRUNRQUFDQklBQUJBa0FBQWdTQUFBUUpBQUFJQWdBUUFBUVFJQUFJSUVBQUFFQ1FBQUNCSUFBQkFrQUFBZ1NBQUFRSkFBV01ERHEvdlhaNStCdFpreFdNL3pzdy9BTmk2NW9CL2VQSDUzeEZsWWt4bUR0UWlBa0V2ZnhibkVlU296QnZNUUFMekhPejMyWnNiZ2ZBS0FKL0ZPajcyWk1kalhGOSs4ZlBuVDJZZVkzY09ieDdPUDhGa2pmNGpMQlg2TTM3LzgzVlZmLzg5Ly8rdXFyemRqSE9uaDFmM1pSNWllQU5qQURBRndLWmY0dXZZT2dFdVpNYllnQUc0bkFEYXdVZ0Jjd2dVK3AxRUM0Qkptak04UkFMY1RBQnVvQmNDbFJyM0VxeGY0VEFGd0tUUFdKUUJ1SndBMklBQ2VidFFML081dXZVdDh4UUM0aEJsYmt3QzRuUURZZ0FEWTM2aVgrRXdYZURVQUxtWEc1aUlBYmljQU5pQUF4akRxQlg1M044WWxMZ0J1WjhiR0lRQnVKd0EySUFEbVViN0FCY0F4eWpOMkpBRndPd0d3QVFHd25oVXZjUUV3bGhWbjdFZ0M0SFlDWUFNQ29HbTJDMXdBekdlMkdUdjA5eGNBTi9OSEFjTVRYWG9Cam55Sk16WXp4cDRFQU96c2trdmNCYzR0ekJoUElRQmdBTjdwc1RjenhxOEpBSmlJZDNyc3pZeDFQRHY3QU1DMnp2NXdGdXN6WTJzUUFBQVFKQUFBSUVnQUFFQ1FBQUNBSUFFQUFFRUNBQUNDQkFBQUJBa0FBQWdTQUFBUUpBQUFJRWdBQUVDUUFBQ0FJQUVBQUVFQ0FBQ0NCQUFBQkFrQUFBZ1NBQUFRSkFBQUlFZ0FBRUNRQUFDQUlBRUFBRUVDQUFDQ0JBQUFCQWtBQUFnU0FBQVFKQUFBSUVnQUFFQ1FBQUNBSUFFQUFFRUNBQUNDQkFBQUJBa0FBQWdTQUFBUUpBQUFJRWdBQUVDUUFBQ0FJQUVBQUVFQ0FBQ0NCQUFBQkFrQUFBZ1NBQUFROVB6c0E2emc0ZFg5eDMvdHplT0JKd0ZZeDZmdVZtNG5BSGIydVFFV0NFQ1ZCWDh1QVhBeVR3K0FsVm55NHhJQUF4TUh3QXdzK1RrSmdFbUpBK0JJbHZ4NkJNQ0NmTzRBdUpZRjN5TUFnanc5Z0NaTG5yY0pBTjRoRG1CdWxqeVhFZ0Jjekk4V1lBeVdQRnNRQUd6RzB3UFloZ1hQRVFRQWh4QUg4QzVMbnJNSkFFN25Sd3VzeXBKblpBS0E0WGw2d01nc2VXWWxBSmlhT0dCdkZqeXJFZ0FzU3h4d0tVdWVJZ0ZBa3M4ZDlGank4QzRCQUIvZzZjR2NMSG00bkFDQUs0bUQ4MWp3c0IwQkFCdnlvNFhiV2ZKd0RBRUFCL0wwNEdlV1BKeFBBTUFnVm9zRFN4N0dKZ0JnQWlQR2dRVVBjeE1BTUxrOVAzZGd5Y082dnZqbTVjdWZ6ajRFc0wrLy8rZkhxNzcrajc5NXNkTkpnQkY0QWdBUkZqcnd0bWRuSHdBQU9KNEFBSUFnQVFBQVFRSUFBSUlFQUFBRUNRQUFDQklBQUJBa0FBQWdTQUFBUUpBQUFJQWdBUUFBUVFJQUFJSUVBQUFFQ1FBQUNCSUFBQkFrQUFBZ1NBQUFRSkFBQUlBZ0FRQUFRUUlBQUlJRUFBQUVDUUFBQ0JJQUFCQWtBQUFnU0FBQVFKQUFBSUFnQVFBQVFRSUFBSUlFQUFBRUNRQUFDQklBQUJBa0FBQWdTQUFBUUpBQUFJQWdBUUFBUVFJQUFJSUVBQUFFQ1FBQUNCSUFBQkFrQUFBZ1NBQUFRSkFBQUlBZ0FRQUFRUUlBQUlJRUFBQUVDUUFBQ0JJQUFCQWtBQUFnU0FBQVFKQUFBSUFnQVFBQVFRSUFBSUlFQUFBRUNRQUFDQklBQUJBa0FBQWdTQUFBUUpBQUFJQWdBUUFBUVFJQUFJSUVBQUFFQ1FBQUNCSUFBQkFrQUFBZ1NBQUFRSkFBQUlBZ0FRQUFRUUlBQUlJRUFBQUVDUUFBQ0JJQUFCQWtBQUFnU0FBQVFKQUFBSUFnQVFBQVFRSUFBSUlFQUFBRUNRQUFDQklBQUJBa0FBQWdTQUFBUUpBQUFJQWdBUUFBUVFJQUFJSUVBQUFFL1JmL1ovWTl0UUhnR1FBQUFBQkpSVTVFcmtKZ2dnPT0iLCJzaXplcyI6IjUxMng1MTIiLCJ0eXBlIjoiaW1hZ2UvcG5nIiwicHVycG9zZSI6ImFueSJ9LHsic3JjIjoiZGF0YTppbWFnZS9wbmc7YmFzZTY0LGlWQk9SdzBLR2dvQUFBQU5TVWhFVWdBQUFNQUFBQURBQ0FZQUFBQlMzR3dIQUFBRWtrbEVRVlI0bk8zY1AyNGNaUnpINFEyaW9mRUpPTU1LS25kYnBFYmlBTFJKbVNwZHFyMEFWVXBvT1FCU2FncDNya0NjSVNkSWt6SVVFU1JHeXN5c2Q5Ni8zK2RwSWx1S1psN1A3N096RytlZEo2K094dzhIQ1BWVjZ4T0FsZ1JBTkFFUVRRQkVFd0RSQkVBMEFSQk5BRVFUQU5FRVFEUUJFRTBBUkJNQTBRUkFOQUVRVFFCRUV3RFJCRUEwQVJCTkFFUVRBTkVFUURRQkVFMEFSQk1BMFFSQU5BRVFUUUJFRXdEUkJFQTBBUkR0NjlZbk1JdlRzNXVxeDd2NzlWM1Y0ODNLSFlCb0F0akIrZjR1NHBnejhoWm9veDRIYnUyY3pyZW5TbWN5TGdGOHBzY2h2OGJTZXNUeFVWUUFzdzM0TmNUeDBYUUJHUExySmNVeFpBQ0d2SjNaUG5kMEdZQUJIOWRvZDQ5bUFSanlQRDNHNGZjQVJCTUEwUVJBTkFFUVRRQkVFd0RSQkVBMEFSQk5BRVFUQU5FRVFEUUJFRTBBUkJNQTBRUkFOQUd3dS9QdDZhZlc1N0JWbHp2QzZOdElBNzVHQUJkWXV2Q25aemUvMVR5WFVyWU85L24rYm9yMUN1QXpXeTcrbHk3OEg3LzhzUDhKRlhETkdtY1VGVURDeFU5WTQ1Nm1DU0R0MXIyMDNsbldXTU13QVhobGV5aHByU1VORThEaDRLS3p2MkYrRDJENEtXR1lBS0FFQVJCTkFFUVRBTkVFUURRQkVFMEFSQk1BMFFSQU5BRVFUUUJFRXdEUkJFQTBBUkJOQUVRVEFORUVRRFFCc0x1UkhwdzExSjdnMHE2NWNLTThHR3VrNGF4aG1BQnFYYmpIN2oxKzdJT3hYcjUrZS9qNXhiY1gvNzFyZmg3MlYzOHlUQUNIdzN3WDd1WHJ0Ly85ZVdrRXMvMHNXaG5tTThCc0YvenA4emNQdnY0M0J1b2FKb0NaL0gvNDE3NVBPUUtvYkczSVJWQ1hBQ3JhT3R3aXFFY0FGVHg5L3ViaW9SWkJIUUlvN0pwQkZrRjVBaWhvandFV1FWa0NLR1RQd1JWQk9RSW9vTVRBaXFBTUFleXM1S0NLWUg4QzJGR05BUlhCdmdTd2s1cURLWUw5Q0lCb0FpQ2FBSWdtQUtJSmdHZ0NJSm9BaURaTUFBbFBNMGhZWTIvRzJoUmZZVUJhN3oxT1dHTlBucnc2SGorME9QRDUvcTdGWVJmVmZ2VEs5OGZ2SG56L3o3Ly9Lbi9zVGg4dmM3NDlsVHFWUlVQZEFVcXI4Y3JZK20xT3dob3ZNY3huZ0Zra3ZQMFlhWTBDSUpvQWlDWUFvZ21BYUFJZ21nQ0lKZ0NpQ1lCb0FpQ2FBSWdtQUtJSmdHZ0NJSm9BaUNZQW9nbUFhQUlnMmpBQmpMVE43ckVTMXRpYm9mWUVydzNJU0Z2eHZpUmhqVDJaNXFrUVcxODlleHFnUzU4S01lSWF0MnIxVklocEF0aDB6QTBEVkhONFNqd1dwYmMxYmlXQUR0UWVubDZmQzlRaUVBRU1ZTyszSUMwQ1dOUHFiWllBSm5ISksyeVBBV3hSNGk3aXlYQ1RXTHZ3TS94VDUweHJIT2IzQUxQbzhRUG8za1phb3dDSUpnQ2lDWUJvQWlDYUFJZ21BS0lKZ0dnQ0lKb0FpQ1lBb2dtQWFBSWdtZ0NJSmdDaU5kc1BzTFFCWXRiTk11bGFiWHBaMHVXR21MVWZsRUQ2MWVPUUwra3lnRFh1SHUyTU51QnJoZ3hnaVRpdU45dVFMNWt1Z0NYZVduMlNOT1JMb2dKWU05dmR3NUN2RThCR1BjWmh3SzhuZ0IyVWZHdGx5TXRxOW1Bc0RvZmYzNzk3OFBXUDM5dzBPcE5jN2dBTkdmajIvRmNJb2dtQWFBSWdtZ0NJSmdDaUNZQm9BaUNhQUlnbUFLSUpnR2dDSUpvQWlDWUFvZ21BYUFJZ21nQ0lKZ0NpQ1lCb0FpQ2FBSWdtQUtJSmdHZ0NJSm9BaUNZQW9nbUFhQUlnbWdDSUpnQ2lDWUJvQWlEYVB3RWhVaStkNUZkeUFBQUFBRWxGVGtTdVFtQ0MiLCJzaXplcyI6IjE5MngxOTIiLCJ0eXBlIjoiaW1hZ2UvcG5nIiwicHVycG9zZSI6Im1hc2thYmxlIn0seyJzcmMiOiJkYXRhOmltYWdlL3BuZztiYXNlNjQsaVZCT1J3MEtHZ29BQUFBTlNVaEVVZ0FBQWdBQUFBSUFDQVlBQUFEMGVOVDZBQUFOV2tsRVFWUjRuTzNjTFpLYzF4V0E0YkZLSkVRcnlCcFVDUkliRU95cUxFRFVnVUZtUnJPQm9FQ0hlZ0dwQ2pZWUpwUlUxdUFWbUFRNndPVkVzdjY2cDcrZmUrLzdQTVJsYTF5NlBYVjh6OXZmdFBYRk55OWYvblFIQUtROE8vc0FBTUR4QkFBQUJBa0FBQWdTQUFBUUpBQUFJRWdBQUVDUUFBQ0FJQUVBQUVFQ0FBQ0NCQUFBQkFrQUFBZ1NBQUFRSkFBQUlFZ0FBRUNRQUFDQUlBRUFBRUVDQUFDQ0JBQUFCQWtBQUFnU0FBQVFKQUFBSUVnQUFFQ1FBQUNBSUFFQUFFRUNBQUNDQkFBQUJBa0FBQWdTQUFBUUpBQUFJRWdBQUVDUUFBQ0FJQUVBQUVFQ0FBQ0NCQUFBQkFrQUFBZ1NBQUFRSkFBQUlFZ0FBRUNRQUFDQUlBRUFBRUVDQUFDQ0JBQUFCQWtBQUFnU0FBQVFKQUFBSUVnQUFFQ1FBQUNBSUFFQUFFRUNBQUNDQkFBQUJBa0FBQWdTQUFBUUpBQUFJRWdBQUVDUUFBQ0FJQUVBQUVFQ0FBQ0NCQUFBQkFrQUFBZ1NBQUFRSkFBQUlFZ0FBRUNRQUFDQUlBRUFBRUVDQUFDQ0JBQUFCQWtBQUFnU0FBQVFKQUFBSUVnQUFFQ1FBQUNBSUFFQUFFRUNBQUNDQkFBQUJBa0FBQWdTQUFBUUpBQUFJRWdBQUVDUUFBQ0FJQUVBQUVFQ0FBQ0NCQUFBQkFrQUFBZ1NBQUFRSkFBQUlPajUyUWVBa3Z1dlhweDloS0U5L3UzSHM0OEFHWjRBQUVDUUFBQ0FJQUVBQUVFQ0FBQ0NCQUF3akljM2oyY2ZBVEw4WHdDd29jOHRzTysvL2ZLZ2s4enJVOS9EaDFmM0I1NEUxaVlBNEVyZXBaN25jOTk3Z1FDWEV3RHdBWmI4bkR3OWdNc0pBSklzK0I1eEFPOFNBQ3pMa3VkUzRvQWlBY0RVTEhuMjVuTUhyRW9BTUR4TG5wRjVlc0NzQkFDbnMrQlpsVGhnWkFLQVExank4QzV4d05rRUFKdXg1R0ViUG5mQUVRUUFGN1BnWVF5ZUhyQUZBY0E3TEhtWW16amdVZ0lneUpLSEpuSEEyd1RBZ2l4NDRGbytkOUFqQUNabHlRTkg4dlJnUFFKZ1lKWThNQU54TUNjQmNESkxIbGlaT0JpWEFOaVpCUS93WVQ1M2NDNEJzQUZMSG1CN25oN3M2OW5aQndBQWppY0FBQ0JJQUFCQWtBQUFnQ0FCQUFCQkFnQUFnZ1FBQUFRSkFBQUlFZ0FBRUNRQUFDQklBQUJBa0FBQWdDQUJBQUJCQWdBQWdnUUFBQVFKQUFBSUVnQUFFQ1FBQUNCSUFBQkFrQUFBZ0NBQkFBQkJBZ0FBZ2dRQUFBUUpBQUFJRWdBQUVDUUFBQ0JJQUFCQWtBQUFnQ0FCQUFCQkFnQUFnZ1FBQUFRSkFBQUlFZ0FBRUNRQUFDQklBQUJBa0FBQWdDQUJBQUJCQWdBQWdnUUFBQVFKQUFBSUVnQUFFQ1FBQUxqS3c2djcxMmVmZ2RzOVAvc0FBSXpEY3U4UUFBQUJGanUvSmdCZ1oyOWZ2UGRmdmZqdXpMT3dKc3VkcHhBQThFUXVYZlpteHRpVEFJQVBjUEd5dDVGbjdPSE5veWRWQVFLQWxKRXZYZFl3OG94WjdMeE5BTENNR1M3ZTc3Lzk4dXlqY0lNWlpnd3VKUUNZd3FnWHIwdDNIV2FNR2dIQXFVYTlkTy91WEx5ck1HUHdZUUtBM1l4NjhicDAxMkhHNE9rRUFGY2I5ZEs5dTNQeHJzS013ZjRFQU85dzhYS21zK2ZQakZFaUFDTE92bGcveGFYTDNzd1l2RThBTE1CeXA4eU13ZE1JQUo3RXBjdmV6QmpzU3dEd0hoY3ZaekY3Y0J3QkVPSnlCZUFYQW1BUmxqc0ExM2gyOWdHNG5lVVB3TFVFQUFBRUNRQUFDQklBQUJBa0FBQWdTQUFBUUpBQUFJQWdBUUFBUVFJQUFJSUVBQUFFQ1FBQUNCSUFBQkFrQUFBZ1NBQUFRSkFBQUlBZ0FRQUFRUUlBQUlJRUFBQUVDUUFBQ0JJQUFCQWtBQUFnU0FBQVFKQUFBSUFnQVFBQVFRSUFBSUlFQUFBRUNRQUFDQklBQUJBa0FBQWdTQUFBUUpBQUFJQWdBUUFBUVFJQUFJSUVBQUFFQ1FBQUNCSUFBQkFrQUFBZ1NBQUFRSkFBQUlBZ0FRQUFRUUlBQUlJRUFBQUVDUUFBQ0JJQUFCQWtBQUFnU0FBQVFKQUFBSUFnQVFBQVFRSUFBSUlFQUFCWGVYaDEvL3JzTTNDNzUyY2ZBRmJ5dVl2eC9xc1gzeDExRnRaaytiSVZBY0F5WEl6c3pZeXhFZ0hBSmx5TTdNMk13YllFd0FKY2pLekNMTU54QkFCczdPSE40MGQvenYvOXQxOGVlWlRQK3ZxdlA5ejk1YysvUGZzWVhPbFRNd2FYRWdBc3hjVjR1YS8vK3NQLy9pb0NMbWZHV0lVQVlETXV4bm44c3Z6Zi92c1pJc0NNd1hZRXdDSmNqRnpxMTh2LzdYOStkZ1NZWXppT1B3aG9BUzVOTHZXeDVYL3Byd1ByRUFBUWNlbHlGd0hRSUFBZzRBOS8rc2RWWHk4Q1lIMENBQlozN2ZLLzlkOEQ1aUFBWUdHM0xuRVJBT3NTQUxDb3JaYTNDSUExQ1FCWTBOWkxXd1RBZWdRQUxHYXZaUzBDWUMwQ0FCYXk5NUlXQWJBT0FRQ0xPR281aXdCWWd3Q0FCUnk5bEVVQXpFOEF3T1RPV3NZaUFPWW1BR0JpWnkvaHMzOS80T2tFQUV4cWxPVTd5am1BNndnQW1KQ2xDOXhLQU1Ca1JseitJNTRKK0RRQkFCTVplZEdPZkRiZ2ZRSUFKakhEZ3AzaGpNRFBCQUJNWUtiRk90TlpvVXdBd09CbVhLZ3puaGxxQkFBTWJPWkZPdlBab1VBQXdLQldXS0FydkFaWWxRQ0FBYTIwT0ZkNkxiQVNBUUNEV1hGaHJ2aWFZSFlDQUFheThxSmMrYlhCakFRQURLS3dJQXV2RVdZaEFHQUFwY1ZZZXEwd01nRUFKeXN1eE9Kcmh0RUlBRGhSZVJHV1h6dU1RQURBU1N4QTN3TTRrd0NBRTFoOC8rZDdBZWNRQUhBd0MrOTl2aWR3UEFFQUI3TG9QczczQm80bEFBQWdTQUFBUUpBQUFJQWdBUUFBUVFJQUFJSUVBQUFFQ1FBQUNCSUFBQkFrQUFBZ1NBQUFRSkFBQUlBZ0FRQUFRUUlBQUlJRUFBQUVDUUFBQ0JJQUFCQWtBQUFnU0FBQVFKQUFBSUFnQVFBQVFRSUFBSUlFd0FJZVh0Mi9QdnNNck0yTXdYcWVuMzBBdGpIQ0JmM3c1dkc3czgvQWZzd1lyRVVBc0JrTGdyMlpNZGlPQUdBcEZnUjdNMk9zUWdEQXhpd0k5bWJHMklJQVdNQUkveUdPY0NHeEh6TUc2eEVBYk1LQ1lHOW1ETFlsQUZpR0JjSGV6QmdyRVFDd0lRdUN2Wmt4dHVJUEFvTEZqTEFnV0pzWlc0TUFBSUFnQVFBQVFRSUFBSUlFQUFBRUNRQUFDQklBQUJBa0FBQWdTQUFBUUpBQUFJQWdBUUFBUVFJQUFJSUVBQUFFQ1FBQUNCSUFBQkFrQUFBZ1NBQUFRSkFBQUlBZ0FRQUFRUUlBQUlJRUFBQUVDUUFBQ0JJQUFCQWtBQUFnU0FBQVFKQUFBSUFnQVFBQVFRSUFBSUlFQUFBRUNRQUFDQklBQUJBa0FBQWdTQUFBUUpBQUFJQWdBUUFBUVFJQUFJSUVBQUFFQ1FBQUNCSUFBQkFrQUFBZ1NBQUFRSkFBQUlBZ0FRQUFRUUlBQUlJRUFBQUVDUUFBQ0JJQUFCQWtBQUFnU0FBQVFKQUFXTUREcS92WFo1K0J0Wmt4V00venN3L0FOaTY1b0IvZVBINTN4RmxZa3htRHRRaUFrRXZmeGJuRWVTb3pCdk1RQUx6SE96MzJac2JnZkFLQUovRk9qNzJaTWRqWEY5KzhmUG5UMlllWTNjT2J4N09QOEZramY0akxCWDZNMzcvODNWVmYvODkvLyt1cXJ6ZGpIT25oMWYzWlI1aWVBTmpBREFGd0taZjR1dllPZ0V1Wk1iWWdBRzRuQURhd1VnQmN3Z1UrcDFFQzRCSm1qTThSQUxjVEFCdW9CY0NsUnIzRXF4ZjRUQUZ3S1RQV0pRQnVKd0EySUFDZWJ0UUwvTzV1dlV0OHhRQzRoQmxia3dDNG5RRFlnQURZMzZpWCtFd1hlRFVBTG1YRzVpSUFiaWNBTmlBQXhqRHFCWDUzTjhZbExnQnVaOGJHSVFCdUp3QTJJQURtVWI3QUJjQXh5ak4ySkFGd093R3dBUUd3bmhVdmNRRXdsaFZuN0VnQzRIWUNZQU1Db0dtMkMxd0F6R2UyR1R2MDl4Y0FOL05IQWNNVFhYb0JqbnlKTXpZenhwNEVBT3pza2t2Y0JjNHR6QmhQSVFCZ0FON3BzVGN6eHE4SkFKaUlkM3Jzell4MVBEdjdBTUMyenY1d0Z1c3pZMnNRQUFBUUpBQUFJRWdBQUVDUUFBQ0FJQUVBQUVFQ0FBQ0NCQUFBQkFrQUFBZ1NBQUFRSkFBQUlFZ0FBRUNRQUFDQUlBRUFBRUVDQUFDQ0JBQUFCQWtBQUFnU0FBQVFKQUFBSUVnQUFFQ1FBQUNBSUFFQUFFRUNBQUNDQkFBQUJBa0FBQWdTQUFBUUpBQUFJRWdBQUVDUUFBQ0FJQUVBQUVFQ0FBQ0NCQUFBQkFrQUFBZ1NBQUFRSkFBQUlFZ0FBRUNRQUFDQUlBRUFBRUVDQUFDQ0JBQUFCQWtBQUFnU0FBQVE5UHpzQTZ6ZzRkWDl4My90emVPQkp3Rll4NmZ1Vm00bkFIYjJ1UUVXQ0VDVkJYOHVBWEF5VHcrQWxWbnk0eElBQXhNSHdBd3MrVGtKZ0VtSkErQklsdng2Qk1DQ2ZPNEF1SllGM3lNQWdqdzlnQ1pMbnJjSkFONGhEbUJ1bGp5WEVnQmN6SThXWUF5V1BGc1FBR3pHMHdQWWhnWFBFUVFBaHhBSDhDNUxuck1KQUU3blJ3dXN5cEpuWkFLQTRYbDZ3TWdzZVdZbEFKaWFPR0J2Rmp5ckVnQXNTeHh3S1V1ZUlnRkFrczhkOUZqeThDNEJBQi9nNmNHY0xIbTRuQUNBSzRtRDgxandzQjBCQUJ2eW80WGJXZkp3REFFQUIvTDA0R2VXUEp4UEFNQWdWb3NEU3g3R0pnQmdBaVBHZ1FVUGN4TUFNTGs5UDNkZ3ljTzZ2dmptNWN1ZnpqNEVzTCsvLytmSHE3NytqNzk1c2ROSmdCRjRBZ0FSRmpyd3RtZG5Id0FBT0o0QUFJQWdBUUFBUVFJQUFJSUVBQUFFQ1FBQUNCSUFBQkFrQUFBZ1NBQUFRSkFBQUlBZ0FRQUFRUUlBQUlJRUFBQUVDUUFBQ0JJQUFCQWtBQUFnU0FBQVFKQUFBSUFnQVFBQVFRSUFBSUlFQUFBRUNRQUFDQklBQUJBa0FBQWdTQUFBUUpBQUFJQWdBUUFBUVFJQUFJSUVBQUFFQ1FBQUNCSUFBQkFrQUFBZ1NBQUFRSkFBQUlBZ0FRQUFRUUlBQUlJRUFBQUVDUUFBQ0JJQUFCQWtBQUFnU0FBQVFKQUFBSUFnQVFBQVFRSUFBSUlFQUFBRUNRQUFDQklBQUJBa0FBQWdTQUFBUUpBQUFJQWdBUUFBUVFJQUFJSUVBQUFFQ1FBQUNCSUFBQkFrQUFBZ1NBQUFRSkFBQUlBZ0FRQUFRUUlBQUlJRUFBQUVDUUFBQ0JJQUFCQWtBQUFnU0FBQVFKQUFBSUFnQVFBQVFRSUFBSUlFQUFBRUNRQUFDQklBQUJBa0FBQWdTQUFBUUpBQUFJQWdBUUFBUVFJQUFJSUVBQUFFQ1FBQUNCSUFBQkFrQUFBZ1NBQUFRSkFBQUlBZ0FRQUFRUUlBQUlJRUFBQUUvUmYvWi9ZOXRRSGdHUUFBQUFCSlJVNUVya0pnZ2c9PSIsInNpemVzIjoiNTEyeDUxMiIsInR5cGUiOiJpbWFnZS9wbmciLCJwdXJwb3NlIjoibWFza2FibGUifV19" />
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAEkklEQVR4nO3cP24cZRzH4Q2iofEJOMMKKndbpEbiALRJmSpdqr0AVUpoOQBSagp3rkCcISdIkzIUESRGysysd96/3+dpIluKZl7P77OzG+edJ6+Oxw8HCPVV6xOAlgRANAEQTQBEEwDRBEA0ARBNAEQTANEEQDQBEE0ARBMA0QRANAEQTQBEEwDRBEA0ARBNAEQTANEEQDQBEE0ARBMA0QRANAEQTQBEEwDRBEA0ARDt69YnMIvTs5uqx7v79V3V483KHYBoAtjB+f4u4pgz8hZoox4Hbu2czrenSmcyLgF8pschv8bSesTxUVQAsw34NcTx0XQBGPLrJcUxZACGvJ3ZPnd0GYABH9dod49mARjyPD3G4fcARBMA0QRANAEQTQBEEwDRBEA0ARBNAEQTANEEQDQBEE0ARBMA0QRANAGwu/Pt6afW57BVlzvC6NtIA75GABdYuvCnZze/1TyXUrYO9/n+bor1CuAzWy7+ly78H7/8sP8JFXDNGmcUFUDCxU9Y456mCSDt1r203lnWWMMwAXhleyhprSUNE8Dh4KKzv2F+D2D4KWGYAKAEARBNAEQTANEEQDQBEE0ARBMA0QRANAEQTQBEEwDRBEA0ARBNAEQTANEEQDQBsLuRHpw11J7g0q65cKM8GGuk4axhmABqXbjH7j1+7IOxXr5+e/j5xbcX/71rfh72V38yTACHw3wX7uXrt//9eWkEs/0sWhnmM8BsF/zp8zcPvv43BuoaJoCZ/H/4175POQKobG3IRVCXACraOtwiqEcAFTx9/ubioRZBHQIo7JpBFkF5AihojwEWQVkCKGTPwRVBOQIooMTAiqAMAeys5KCKYH8C2FGNARXBvgSwk5qDKYL9CIBoAiCaAIgmAKIJgGgCIJoAiDZMAAlPM0hYY2/G2hRfYUBa7z1OWGNPnrw6Hj+0OPD5/q7FYRfVfvTK98fvHnz/z7//Kn/sTh8vc749lTqVRUPdAUqr8crY+m1OwhovMcxngFkkvP0YaY0CIJoAiCYAogmAaAIgmgCIJgCiCYBoAiCaAIgmAKIJgGgCIJoAiCYAogmAaAIg2jABjLTN7rES1tibofYErw3ISFvxviRhjT2Z5qkQW189exqgS58KMeIat2r1VIhpAth0zA0DVHN4SjwWpbc1biWADtQenl6fC9QiEAEMYO+3IC0CWNPqbZYAJnHJK2yPAWxR4i7iyXCTWLvwM/xT50xrHOb3ALPo8QPo3kZaowCIJgCiCYBoAiCaAIgmAKIJgGgCIJoAiCYAogmAaAIgmgCIJgCiNdsPsLQBYtbNMulabXpZ0uWGmLUflED61eOQL+kygDXuHu2MNuBrhgxgiTiuN9uQL5kugCXeWn2SNORLogJYM9vdw5CvE8BGPcZhwK8ngB2UfGtlyMtq9mAsDoff37978PWP39w0OpNc7gANGfj2/FcIogmAaAIgmgCIJgCiCYBoAiCaAIgmAKIJgGgCIJoAiCYAogmAaAIgmgCIJgCiCYBoAiCaAIgmAKIJgGgCIJoAiCYAogmAaAIgmgCIJgCiCYBoAiDaPwEhUi+d5FdyAAAAAElFTkSuQmCC" />
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAEkklEQVR4nO3cP24cZRzH4Q2iofEJOMMKKndbpEbiALRJmSpdqr0AVUpoOQBSagp3rkCcISdIkzIUESRGysysd96/3+dpIluKZl7P77OzG+edJ6+Oxw8HCPVV6xOAlgRANAEQTQBEEwDRBEA0ARBNAEQTANEEQDQBEE0ARBMA0QRANAEQTQBEEwDRBEA0ARBNAEQTANEEQDQBEE0ARBMA0QRANAEQTQBEEwDRBEA0ARDt69YnMIvTs5uqx7v79V3V483KHYBoAtjB+f4u4pgz8hZoox4Hbu2czrenSmcyLgF8pschv8bSesTxUVQAsw34NcTx0XQBGPLrJcUxZACGvJ3ZPnd0GYABH9dod49mARjyPD3G4fcARBMA0QRANAEQTQBEEwDRBEA0ARBNAEQTANEEQDQBEE0ARBMA0QRANAGwu/Pt6afW57BVlzvC6NtIA75GABdYuvCnZze/1TyXUrYO9/n+bor1CuAzWy7+ly78H7/8sP8JFXDNGmcUFUDCxU9Y456mCSDt1r203lnWWMMwAXhleyhprSUNE8Dh4KKzv2F+D2D4KWGYAKAEARBNAEQTANEEQDQBEE0ARBMA0QRANAEQTQBEEwDRBEA0ARBNAEQTANEEQDQBsLuRHpw11J7g0q65cKM8GGuk4axhmABqXbjH7j1+7IOxXr5+e/j5xbcX/71rfh72V38yTACHw3wX7uXrt//9eWkEs/0sWhnmM8BsF/zp8zcPvv43BuoaJoCZ/H/4175POQKobG3IRVCXACraOtwiqEcAFTx9/ubioRZBHQIo7JpBFkF5AihojwEWQVkCKGTPwRVBOQIooMTAiqAMAeys5KCKYH8C2FGNARXBvgSwk5qDKYL9CIBoAiCaAIgmAKIJgGgCIJoAiDZMAAlPM0hYY2/G2hRfYUBa7z1OWGNPnrw6Hj+0OPD5/q7FYRfVfvTK98fvHnz/z7//Kn/sTh8vc749lTqVRUPdAUqr8crY+m1OwhovMcxngFkkvP0YaY0CIJoAiCYAogmAaAIgmgCIJgCiCYBoAiCaAIgmAKIJgGgCIJoAiCYAogmAaAIg2jABjLTN7rES1tibofYErw3ISFvxviRhjT2Z5qkQW189exqgS58KMeIat2r1VIhpAth0zA0DVHN4SjwWpbc1biWADtQenl6fC9QiEAEMYO+3IC0CWNPqbZYAJnHJK2yPAWxR4i7iyXCTWLvwM/xT50xrHOb3ALPo8QPo3kZaowCIJgCiCYBoAiCaAIgmAKIJgGgCIJoAiCYAogmAaAIgmgCIJgCiNdsPsLQBYtbNMulabXpZ0uWGmLUflED61eOQL+kygDXuHu2MNuBrhgxgiTiuN9uQL5kugCXeWn2SNORLogJYM9vdw5CvE8BGPcZhwK8ngB2UfGtlyMtq9mAsDoff37978PWP39w0OpNc7gANGfj2/FcIogmAaAIgmgCIJgCiCYBoAiCaAIgmAKIJgGgCIJoAiCYAogmAaAIgmgCIJgCiCYBoAiCaAIgmAKIJgGgCIJoAiCYAogmAaAIgmgCIJgCiCYBoAiDaPwEhUi+d5FdyAAAAAElFTkSuQmCC" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+:root{
+  --bg:#FAF7F0;
+  --bg-alt:#F2ECE0;
+  --card:#FFFDF8;
+  --ink:#2B2520;
+  --ink-soft:#6b5f52;
+  --maroon:#7A2E2E;
+  --maroon-dark:#5a2222;
+  --green:#2F4F3E;
+  --gold:#B8923C;
+  --line:#D8CFC0;
+  --danger:#a73a2c;
+  --radius:10px;
+  --shadow:0 1px 2px rgba(43,37,32,.06), 0 4px 14px rgba(43,37,32,.06);
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Inter',system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+}
+h1,h2,h3,.display{font-family:'Source Serif 4',Georgia,serif;}
+.mono{font-family:'IBM Plex Mono',monospace;}
+a{color:inherit;}
+button{font-family:inherit;}
+
+/* ---------- Layout ---------- */
+#app{display:flex;min-height:100vh;}
+.sidebar{
+  width:220px;flex:0 0 220px;background:var(--maroon);color:#fbeee2;
+  display:flex;flex-direction:column;position:sticky;top:0;height:100vh;
+}
+.brand{
+  padding:22px 18px 14px;border-bottom:1px solid rgba(255,255,255,.15);
+}
+.brand .display{font-size:20px;font-weight:600;line-height:1.2;margin:0;color:#fff;}
+.brand .sub{font-size:11px;color:#e6c9c9;margin-top:4px;letter-spacing:.04em;text-transform:uppercase;}
+.nav{flex:1;padding:10px 0;overflow-y:auto;}
+.nav button{
+  display:flex;align-items:center;gap:10px;width:100%;text-align:left;
+  background:none;border:none;color:#f4e4e0;padding:11px 18px;font-size:14px;
+  cursor:pointer;border-left:3px solid transparent;font-weight:500;
+}
+.nav button .ic{width:18px;text-align:center;font-family:'IBM Plex Mono',monospace;font-size:13px;opacity:.85;}
+.nav button:hover{background:rgba(255,255,255,.07);}
+.nav button.active{background:var(--bg);color:var(--maroon-dark);border-left-color:var(--gold);font-weight:600;}
+.nav button.active .ic{opacity:1;}
+.sidebar-foot{padding:14px 18px;font-size:11px;color:#e6c9c9;border-top:1px solid rgba(255,255,255,.15);}
+.sidebar-foot button{background:none;border:1px solid rgba(255,255,255,.35);color:#fbeee2;border-radius:6px;padding:6px 8px;font-size:11px;cursor:pointer;flex:1;font-weight:600;}
+.sidebar-foot button:hover{background:rgba(255,255,255,.12);}
+.sidebar-foot button:disabled{opacity:.55;cursor:default;}
+
+.main{flex:1;min-width:0;display:flex;flex-direction:column;}
+.masthead{
+  text-align:center;padding:12px 26px 10px;background:var(--card);border-bottom:1px solid var(--line);
+}
+.masthead-college{font-family:'Source Serif 4',serif;font-size:19px;font-weight:700;color:var(--maroon);line-height:1.25;}
+.masthead-place{font-size:12px;color:var(--ink-soft);margin-top:1px;}
+.masthead-lib{
+  font-size:11px;letter-spacing:.18em;color:var(--gold);font-weight:700;margin-top:4px;
+  display:inline-block;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:3px 18px 2px;
+}
+.topbar{
+  display:flex;align-items:center;gap:14px;padding:14px 26px;
+  border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:5;
+}
+.topbar h1{font-size:21px;margin:0;flex:0 0 auto;}
+.topbar .menu-btn{display:none;background:none;border:none;font-size:20px;cursor:pointer;color:var(--maroon);}
+.search-box{flex:1;max-width:380px;position:relative;}
+.search-box input{
+  width:100%;padding:8px 12px 8px 32px;border:1px solid var(--line);border-radius:7px;
+  background:var(--bg-alt);font-size:13px;color:var(--ink);
+}
+.search-box .si{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:13px;color:var(--ink-soft);}
+.search-results{
+  position:absolute;top:38px;left:0;right:0;background:var(--card);border:1px solid var(--line);
+  border-radius:8px;box-shadow:var(--shadow);max-height:300px;overflow:auto;z-index:20;
+}
+.search-results .sr-item{padding:8px 12px;font-size:12.5px;border-bottom:1px solid var(--line);cursor:pointer;}
+.search-results .sr-item:last-child{border-bottom:none;}
+.search-results .sr-item:hover{background:var(--bg-alt);}
+.search-results .sr-tag{font-size:10px;text-transform:uppercase;letter-spacing:.04em;color:var(--gold);font-weight:600;margin-right:6px;}
+.topbar .today{margin-left:auto;font-size:12px;color:var(--ink-soft);font-family:'IBM Plex Mono',monospace;}
+
+.view{padding:22px 26px 60px;flex:1;}
+.view-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px;}
+.view-head h2{margin:0;font-size:19px;}
+.view-head .hint{font-size:12px;color:var(--ink-soft);}
+
+/* ---------- Cards / Grid ---------- */
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:22px;}
+.stat-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;
+  box-shadow:var(--shadow);position:relative;overflow:hidden;
+}
+.stat-card::before{content:"";position:absolute;top:0;left:0;width:4px;height:100%;background:var(--gold);}
+.stat-card.alt::before{background:var(--green);}
+.stat-card.warn::before{background:var(--danger);}
+.stat-card .num{font-family:'Source Serif 4',serif;font-size:30px;font-weight:600;line-height:1;}
+.stat-card .lbl{font-size:11.5px;color:var(--ink-soft);margin-top:5px;text-transform:uppercase;letter-spacing:.03em;}
+
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:20px;}
+.panel-head{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+.panel-head h3{margin:0;font-size:15px;}
+.panel-body{padding:16px 18px;}
+
+/* index-card tab look */
+.idx-card{
+  background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 14px 12px;
+  position:relative;margin-bottom:12px;
+}
+.idx-card::before{
+  content:"";position:absolute;top:-1px;left:14px;width:38px;height:6px;background:var(--gold);border-radius:0 0 4px 4px;
+}
+
+/* ---------- Forms ---------- */
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;}
+.field{display:flex;flex-direction:column;gap:4px;}
+.field label{font-size:11.5px;color:var(--ink-soft);font-weight:600;text-transform:uppercase;letter-spacing:.03em;}
+.field input,.field select,.field textarea{
+  padding:8px 10px;border:1px solid var(--line);border-radius:7px;font-size:13.5px;background:var(--bg);color:var(--ink);font-family:inherit;
+}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--gold);outline-offset:0;border-color:var(--gold);}
+.field.full{grid-column:1/-1;}
+.form-actions{display:flex;gap:10px;margin-top:14px;}
+
+.btn{
+  border:none;border-radius:7px;padding:9px 16px;font-size:13px;font-weight:600;cursor:pointer;
+  display:inline-flex;align-items:center;gap:6px;
+}
+.btn-primary{background:var(--maroon);color:#fff;}
+.btn-primary:hover{background:var(--maroon-dark);}
+.btn-secondary{background:var(--bg-alt);color:var(--ink);border:1px solid var(--line);}
+.btn-secondary:hover{background:var(--line);}
+.btn-success{background:var(--green);color:#fff;}
+.btn-danger{background:var(--danger);color:#fff;}
+.btn-ghost{background:none;color:var(--maroon);border:1px solid var(--maroon);}
+.btn-sm{padding:5px 10px;font-size:12px;}
+.btn:disabled{opacity:.45;cursor:not-allowed;}
+
+/* ---------- Tables ---------- */
+table{width:100%;border-collapse:collapse;font-size:13px;}
+thead th{
+  text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.03em;color:var(--ink-soft);
+  border-bottom:2px solid var(--line);padding:8px 10px;font-weight:600;background:var(--bg-alt);
+}
+tbody td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:middle;}
+tbody tr:hover{background:var(--bg-alt);}
+.table-wrap{overflow-x:auto;}
+.row-actions{display:flex;gap:6px;}
+
+.badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:10.5px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;}
+.badge-ok{background:#e4ede6;color:var(--green);}
+.badge-warn{background:#f3e6cf;color:#8a6a1f;}
+.badge-bad{background:#f3ddd7;color:var(--danger);}
+.badge-muted{background:var(--bg-alt);color:var(--ink-soft);}
+
+/* due-date stamp signature element */
+.stamp{
+  display:inline-flex;flex-direction:column;align-items:center;justify-content:center;
+  width:64px;height:64px;border:2px dashed var(--danger);border-radius:50%;
+  color:var(--danger);transform:rotate(-9deg);font-family:'IBM Plex Mono',monospace;
+  text-align:center;line-height:1.1;flex:0 0 auto;
+}
+.stamp.ok{border-color:var(--green);color:var(--green);}
+.stamp .s1{font-size:8px;text-transform:uppercase;letter-spacing:.05em;}
+.stamp .s2{font-size:13px;font-weight:700;}
+
+.empty{text-align:center;padding:36px 10px;color:var(--ink-soft);font-size:13px;}
+.empty .big{font-size:13px;color:var(--ink-soft);}
+
+.toast{
+  position:fixed;bottom:20px;right:20px;background:var(--ink);color:#fff;padding:11px 18px;
+  border-radius:8px;font-size:13px;box-shadow:var(--shadow);z-index:100;opacity:0;transform:translateY(8px);
+  transition:opacity .25s, transform .25s;
+}
+.toast.show{opacity:1;transform:translateY(0);}
+
+.modal-bg{position:fixed;inset:0;background:rgba(43,37,32,.45);display:none;align-items:center;justify-content:center;z-index:50;padding:18px;}
+.modal-bg.show{display:flex;}
+.modal{background:var(--card);border-radius:12px;max-width:480px;width:100%;max-height:88vh;overflow:auto;box-shadow:0 10px 40px rgba(0,0,0,.25);}
+.modal-head{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;}
+.modal-head h3{margin:0;font-size:16px;}
+.modal-head button{background:none;border:none;font-size:18px;cursor:pointer;color:var(--ink-soft);}
+.modal-body{padding:18px;}
+
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:14px;flex-wrap:wrap;}
+.tabs button{background:none;border:none;padding:8px 12px;font-size:13px;cursor:pointer;color:var(--ink-soft);border-bottom:2px solid transparent;font-weight:600;}
+.tabs button.active{color:var(--maroon);border-bottom-color:var(--maroon);}
+
+
+@media (max-width: 880px){
+  .sidebar{position:fixed;left:-240px;top:0;height:100vh;z-index:40;transition:left .2s;width:230px;}
+  .sidebar.open{left:0;}
+  .topbar .menu-btn{display:inline-block;}
+  .topbar .today{display:none;}
+  .view{padding:16px 14px 50px;}
+  .masthead{padding:10px 14px 8px;}
+  .masthead-college{font-size:16px;}
+}
+
+@media print{
+  .sidebar,.topbar,.no-print{display:none !important;}
+  .view{padding:0;}
+  body{background:#fff;}
+  .panel{box-shadow:none;border:1px solid #999;}
+  .masthead{
+    border-bottom:2px solid #2B2520;padding:0 0 10px;margin-bottom:14px;background:#fff;
+  }
+  .masthead-college{font-size:22px;color:#000;}
+  .masthead-place{color:#333;}
+  .masthead-lib{color:#000;border-color:#999;}
+}
+</style>
+</head>
+<body>
+
+<div id="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <p class="display" id="brandName">Library Manager</p>
+      <div class="sub" id="brandSub">Government First Grade College</div>
+    </div>
+    <nav class="nav" id="navList">
+      <button data-view="dashboard" class="active"><span class="ic">[#]</span> Dashboard</button>
+      <button data-view="catalog"><span class="ic">[B]</span> Catalog</button>
+      <button data-view="members"><span class="ic">[M]</span> Members</button>
+      <button data-view="circulation"><span class="ic">[C]</span> Circulation</button>
+      <button data-view="fines"><span class="ic">[F]</span> Fines</button>
+      <button data-view="reports"><span class="ic">[R]</span> Reports</button>
+      <button data-view="settings"><span class="ic">[S]</span> Settings</button>
+    </nav>
+    <div class="sidebar-foot">
+      <div style="display:flex;gap:6px;">
+        <button id="saveBtn" title="Download a backup of all your data">Save</button>
+        <button id="installBtn" title="Install this app on your device">Install App</button>
+      </div>
+      <div style="margin-top:6px;">Data stays on this device.</div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <div class="masthead" id="masthead">
+      <div class="masthead-college" id="masthCollege">Government First Grade College</div>
+      <div class="masthead-place" id="masthPlace">Chamarajanagar</div>
+      <div class="masthead-lib" id="masthLib">LIBRARY</div>
+    </div>
+    <div class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="Menu">&#9776;</button>
+      <h1 id="viewTitle">Dashboard</h1>
+      <div class="search-box">
+        <span class="si">&#128269;</span>
+        <input id="globalSearch" placeholder="Search books or members..." autocomplete="off" />
+        <div class="search-results" id="searchResults" style="display:none;"></div>
+      </div>
+      <div class="today" id="todayLabel"></div>
+    </div>
+    <div class="view" id="viewRoot"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="modal-bg" id="modalBg">
+  <div class="modal" id="modalBox">
+    <div class="modal-head"><h3 id="modalTitle">Title</h3><button id="modalClose">&times;</button></div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+/* ============================== DATA LAYER ============================== */
+const STORAGE_KEY = "libraryManagerData_v1";
+
+function uid(prefix){
+  return prefix + "_" + Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+}
+
+function currentAcademicYear(){
+  const d = new Date();
+  const y = d.getFullYear();
+  // Indian academic year typically runs June–May
+  return (d.getMonth() >= 5) ? `${y}-${String(y+1).slice(2)}` : `${y-1}-${String(y).slice(2)}`;
+}
+
+function defaultData(){
+  return {
+    settings:{
+      collegeName:"Government First Grade College",
+      place:"Chamarajanagar",
+      libraryName:"Library",
+      academicYear:currentAcademicYear(),
+      finePerDay:2,
+      loanDays:14,
+      maxBooks:3,
+      maxRenewals:2,
+      accPrefix:"",
+      bookSeq:1,
+      memberSeq:1
+    },
+    books:[],
+    members:[],
+    transactions:[]
+  };
+}
+
+let DB = loadData();
+
+function loadData(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw) return defaultData();
+    const parsed = JSON.parse(raw);
+    const base = defaultData();
+    return Object.assign(base, parsed, {settings:Object.assign(base.settings, parsed.settings||{})});
+  }catch(e){
+    console.error("Failed to load data, starting fresh.", e);
+    return defaultData();
+  }
+}
+
+function saveData(){
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(DB));
+}
+
+/* ============================== UTILITIES ============================== */
+function todayISO(){
+  const d = new Date();
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+function addDaysISO(iso, days){
+  const d = new Date(iso+"T00:00:00");
+  d.setDate(d.getDate()+days);
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+function daysBetween(a,b){
+  const d1=new Date(a+"T00:00:00"), d2=new Date(b+"T00:00:00");
+  return Math.round((d2-d1)/86400000);
+}
+function fmtDate(iso){
+  if(!iso) return "—";
+  const d=new Date(iso+"T00:00:00");
+  return d.toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"});
+}
+function money(n){ return "₹" + (Math.round(n*100)/100).toLocaleString("en-IN"); }
+function escapeHtml(s){
+  return String(s==null?"":s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function toast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(()=>t.classList.remove("show"), 2400);
+}
+function openModal(title, bodyHtml){
+  document.getElementById("modalTitle").textContent = title;
+  document.getElementById("modalBody").innerHTML = bodyHtml;
+  document.getElementById("modalBg").classList.add("show");
+}
+function closeModal(){
+  document.getElementById("modalBg").classList.remove("show");
+}
+document.getElementById("modalClose").addEventListener("click", closeModal);
+document.getElementById("modalBg").addEventListener("click", (e)=>{ if(e.target.id==="modalBg") closeModal(); });
+
+function confirmAction(message, onYes){
+  openModal("Please confirm", `
+    <p style="margin-top:0;font-size:14px;">${escapeHtml(message)}</p>
+    <div class="form-actions">
+      <button class="btn btn-danger" id="confirmYes">Yes, continue</button>
+      <button class="btn btn-secondary" id="confirmNo">Cancel</button>
+    </div>
+  `);
+  document.getElementById("confirmYes").onclick = ()=>{ closeModal(); onYes(); };
+  document.getElementById("confirmNo").onclick = closeModal;
+}
+
+function downloadFile(filename, content, mime){
+  const blob = new Blob([content], {type: mime});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+function downloadBackupNow(){
+  downloadFile(`library-backup-${todayISO()}.json`, JSON.stringify(DB, null, 2), "application/json");
+  toast("Backup saved to your downloads.");
+}
+function toCSV(rows){
+  return rows.map(r => r.map(cell=>{
+    const s = String(cell==null?"":cell);
+    return /[",\n]/.test(s) ? '"'+s.replace(/"/g,'""')+'"' : s;
+  }).join(",")).join("\r\n");
+}
+
+/* ============================== DOMAIN HELPERS ============================== */
+function getBook(id){ return DB.books.find(b=>b.id===id); }
+function getMember(id){ return DB.members.find(m=>m.id===id); }
+function activeTxnsForBook(bookId){ return DB.transactions.filter(t=>t.bookId===bookId && !t.returnDate); }
+function activeTxnsForMember(memberId){ return DB.transactions.filter(t=>t.memberId===memberId && !t.returnDate); }
+function isOverdue(t){ return !t.returnDate && t.dueDate < todayISO(); }
+function computeFine(t, asOfReturnIso){
+  const endDate = asOfReturnIso || todayISO();
+  const late = daysBetween(t.dueDate, endDate);
+  if(late <= 0) return 0;
+  return late * (DB.settings.finePerDay||0);
+}
+function nextAccNo(){
+  const n = DB.settings.bookSeq || 1;
+  DB.settings.bookSeq = n+1;
+  return (DB.settings.accPrefix||"") + String(n).padStart(4,"0");
+}
+function nextMemberCode(){
+  const n = DB.settings.memberSeq || 1;
+  DB.settings.memberSeq = n+1;
+  return "MEM" + String(n).padStart(4,"0");
+}
+
+/* ============================== ROUTER ============================== */
+let currentView = "dashboard";
+const VIEW_TITLES = {
+  dashboard:"Dashboard", catalog:"Catalog", members:"Members",
+  circulation:"Circulation", fines:"Fines", reports:"Reports", settings:"Settings"
+};
+
+function navigate(view){
+  currentView = view;
+  document.getElementById("viewTitle").textContent = VIEW_TITLES[view];
+  document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active", b.dataset.view===view));
+  document.getElementById("sidebar").classList.remove("open");
+  render();
+}
+document.querySelectorAll(".nav button").forEach(btn=>{
+  btn.addEventListener("click", ()=>navigate(btn.dataset.view));
+});
+document.getElementById("menuBtn").addEventListener("click", ()=>{
+  document.getElementById("sidebar").classList.toggle("open");
+});
+
+function render(){
+  const root = document.getElementById("viewRoot");
+  if(currentView==="dashboard") root.innerHTML = renderDashboard();
+  else if(currentView==="catalog") root.innerHTML = renderCatalog();
+  else if(currentView==="members") root.innerHTML = renderMembers();
+  else if(currentView==="circulation") root.innerHTML = renderCirculation();
+  else if(currentView==="fines") root.innerHTML = renderFines();
+  else if(currentView==="reports") root.innerHTML = renderReports();
+  else if(currentView==="settings") root.innerHTML = renderSettings();
+  attachViewHandlers();
+}
+
+/* ============================== DASHBOARD ============================== */
+function renderDashboard(){
+  const today = todayISO();
+  const totalCopies = DB.books.reduce((s,b)=>s+Number(b.copies||0),0);
+  const availableCopies = DB.books.reduce((s,b)=>s+Number(b.available||0),0);
+  const activeIssues = DB.transactions.filter(t=>!t.returnDate);
+  const overdue = activeIssues.filter(isOverdue);
+  const issuedToday = DB.transactions.filter(t=>t.issueDate===today).length;
+  const returnedToday = DB.transactions.filter(t=>t.returnDate===today).length;
+  const fineToday = DB.transactions.filter(t=>t.returnDate===today).reduce((s,t)=>s+Number(t.fine||0),0);
+  const outstandingFine = DB.transactions.filter(t=>t.fine>0 && !t.finePaid).reduce((s,t)=>s+Number(t.fine),0);
+
+  const recentIssues = [...activeIssues].sort((a,b)=>b.issueDate.localeCompare(a.issueDate)).slice(0,6);
+
+  return `
+    <div class="stat-grid">
+      <div class="stat-card"><div class="num">${DB.books.length}</div><div class="lbl">Titles in catalog</div></div>
+      <div class="stat-card alt"><div class="num">${availableCopies}/${totalCopies}</div><div class="lbl">Copies available</div></div>
+      <div class="stat-card"><div class="num">${DB.members.length}</div><div class="lbl">Registered members</div></div>
+      <div class="stat-card alt"><div class="num">${activeIssues.length}</div><div class="lbl">Books currently issued</div></div>
+      <div class="stat-card warn"><div class="num">${overdue.length}</div><div class="lbl">Overdue right now</div></div>
+      <div class="stat-card"><div class="num">${issuedToday}</div><div class="lbl">Issued today</div></div>
+      <div class="stat-card alt"><div class="num">${returnedToday}</div><div class="lbl">Returned today</div></div>
+      <div class="stat-card warn"><div class="num">${money(outstandingFine)}</div><div class="lbl">Fine outstanding</div></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h3>Quick actions</h3>
+      </div>
+      <div class="panel-body" style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn btn-primary" data-action="go-issue">Issue a book</button>
+        <button class="btn btn-success" data-action="go-return">Return a book</button>
+        <button class="btn btn-secondary" data-action="go-add-book">Add new title</button>
+        <button class="btn btn-secondary" data-action="go-add-member">Register member</button>
+        <button class="btn btn-secondary" data-action="go-stock-report">Stock report</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h3>Currently issued (most recent)</h3><span class="hint">${activeIssues.length} active</span></div>
+      <div class="panel-body table-wrap">
+        ${recentIssues.length ? `
+        <table>
+          <thead><tr><th>Book</th><th>Member</th><th>Issued</th><th>Due</th><th>Status</th></tr></thead>
+          <tbody>
+            ${recentIssues.map(t=>{
+              const b=getBook(t.bookId), m=getMember(t.memberId);
+              const od = isOverdue(t);
+              return `<tr>
+                <td>${escapeHtml(b?b.title:"—")}</td>
+                <td>${escapeHtml(m?m.name:"—")}</td>
+                <td class="mono">${fmtDate(t.issueDate)}</td>
+                <td class="mono">${fmtDate(t.dueDate)}</td>
+                <td>${od? `<span class="badge badge-bad">Overdue ${daysBetween(t.dueDate, todayISO())}d</span>` : `<span class="badge badge-ok">On time</span>`}</td>
+              </tr>`;
+            }).join("")}
+          </tbody>
+        </table>` : `<div class="empty">No books are currently issued. Use Circulation to issue one.</div>`}
+      </div>
+    </div>
+  `;
+}
+
+/* ============================== CATALOG ============================== */
+let catalogFilter = "";
+let catalogYearFilter = "";
+function renderCatalog(){
+  const q = catalogFilter.trim().toLowerCase();
+  const years = [...new Set(DB.books.map(b=>b.academicYear).filter(Boolean))].sort().reverse();
+  const list = DB.books.filter(b=>{
+    if(catalogYearFilter && b.academicYear!==catalogYearFilter) return false;
+    if(!q) return true;
+    return [b.accNo,b.title,b.author,b.category,b.isbn].join(" ").toLowerCase().includes(q);
+  }).sort((a,b)=>a.title.localeCompare(b.title));
+
+  return `
+    <div class="view-head">
+      <h2>Book catalog</h2>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-secondary" id="catalogStockReportBtn">Stock report</button>
+        <button class="btn btn-secondary" id="importBooksBtn">Import from Excel/CSV</button>
+        <button class="btn btn-primary" id="addBookBtn">+ Add title</button>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-head">
+        <input type="text" id="catalogSearch" placeholder="Search title, author, accession no, category..." value="${escapeHtml(catalogFilter)}" style="padding:7px 10px;border:1px solid var(--line);border-radius:7px;min-width:240px;font-size:13px;">
+        <div style="display:flex;gap:8px;">
+          ${years.length ? `<select id="catalogYearFilter" style="padding:7px 10px;border:1px solid var(--line);border-radius:7px;font-size:13px;">
+            <option value="">All academic years</option>
+            ${years.map(y=>`<option value="${escapeHtml(y)}" ${catalogYearFilter===y?"selected":""}>${escapeHtml(y)}</option>`).join("")}
+          </select>` : ""}
+          <button class="btn btn-secondary btn-sm" id="exportCatalogBtn">Export CSV</button>
+        </div>
+      </div>
+      <div class="panel-body table-wrap">
+        ${list.length ? `
+        <table>
+          <thead><tr><th>Acc. No</th><th>Title</th><th>Author</th><th>Category</th><th>Acad. Year</th><th>Location</th><th>Copies</th><th>Available</th><th></th></tr></thead>
+          <tbody>
+            ${list.map(b=>`
+              <tr>
+                <td class="mono">${escapeHtml(b.accNo)}</td>
+                <td>${escapeHtml(b.title)}</td>
+                <td>${escapeHtml(b.author)}</td>
+                <td>${escapeHtml(b.category||"—")}</td>
+                <td class="mono">${escapeHtml(b.academicYear||"—")}</td>
+                <td>${escapeHtml(b.location||"—")}</td>
+                <td>${b.copies}</td>
+                <td>${b.available<=0?'<span class="badge badge-bad">0</span>':b.available}</td>
+                <td class="row-actions">
+                  <button class="btn btn-secondary btn-sm" data-edit-book="${b.id}">Edit</button>
+                  <button class="btn btn-danger btn-sm" data-del-book="${b.id}">Delete</button>
+                </td>
+              </tr>`).join("")}
+          </tbody>
+        </table>` : `<div class="empty">No titles found. Click "Add title" to start building the catalog, or import a list from Excel/CSV.</div>`}
+      </div>
+    </div>
+  `;
+}
+
+function bookFormHtml(book){
+  const b = book || {accNo: nextAccNo_preview(), title:"",author:"",publisher:"",year:"",category:"",isbn:"",copies:1,location:"",academicYear:DB.settings.academicYear};
+  return `
+    <form id="bookForm">
+      <div class="form-grid">
+        <div class="field"><label>Accession No.</label><input name="accNo" required value="${escapeHtml(b.accNo)}"></div>
+        <div class="field"><label>Category / Subject</label><input name="category" value="${escapeHtml(b.category)}"></div>
+        <div class="field full"><label>Title</label><input name="title" required value="${escapeHtml(b.title)}"></div>
+        <div class="field"><label>Author</label><input name="author" value="${escapeHtml(b.author)}"></div>
+        <div class="field"><label>Publisher</label><input name="publisher" value="${escapeHtml(b.publisher)}"></div>
+        <div class="field"><label>Year of publication</label><input name="year" value="${escapeHtml(b.year)}"></div>
+        <div class="field"><label>ISBN</label><input name="isbn" value="${escapeHtml(b.isbn)}"></div>
+        <div class="field"><label>Rack / Location</label><input name="location" value="${escapeHtml(b.location)}"></div>
+        <div class="field"><label>Total copies</label><input name="copies" type="number" min="1" value="${b.copies}" required></div>
+        <div class="field"><label>Academic year added</label><input name="academicYear" value="${escapeHtml(b.academicYear||DB.settings.academicYear)}" placeholder="e.g. 2025-26"></div>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">${book? "Save changes":"Add to catalog"}</button>
+        <button type="button" class="btn btn-secondary" id="cancelBookForm">Cancel</button>
+      </div>
+    </form>
+  `;
+}
+function nextAccNo_preview(){
+  return (DB.settings.accPrefix||"") + String(DB.settings.bookSeq||1).padStart(4,"0");
+}
+
+function openBookForm(bookId){
+  const book = bookId ? getBook(bookId) : null;
+  openModal(book? "Edit title" : "Add title", bookFormHtml(book));
+  document.getElementById("cancelBookForm").onclick = closeModal;
+  document.getElementById("bookForm").onsubmit = (e)=>{
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const copies = Math.max(1, parseInt(f.get("copies"))||1);
+    if(book){
+      const issuedOut = book.copies - book.available;
+      if(copies < issuedOut){
+        toast(`Cannot set copies below ${issuedOut} — that many are currently issued.`);
+        return;
+      }
+      book.accNo=f.get("accNo").trim(); book.title=f.get("title").trim(); book.author=f.get("author").trim();
+      book.publisher=f.get("publisher").trim(); book.year=f.get("year").trim(); book.category=f.get("category").trim();
+      book.isbn=f.get("isbn").trim(); book.location=f.get("location").trim(); book.academicYear=f.get("academicYear").trim();
+      book.available = book.available + (copies - book.copies);
+      book.copies = copies;
+      toast("Title updated.");
+    } else {
+      DB.books.push({
+        id: uid("bk"), accNo:f.get("accNo").trim()||nextAccNo(), title:f.get("title").trim(), author:f.get("author").trim(),
+        publisher:f.get("publisher").trim(), year:f.get("year").trim(), category:f.get("category").trim(),
+        isbn:f.get("isbn").trim(), location:f.get("location").trim(), academicYear:f.get("academicYear").trim()||DB.settings.academicYear,
+        copies, available: copies
+      });
+      toast("Title added to catalog.");
+    }
+    saveData(); closeModal(); render();
+  };
+}
+
+/* ============================== IMPORT FROM EXCEL/CSV ============================== */
+const IMPORT_FIELD_MAP = {
+  accNo: ["accno","accessionno","accessionnumber","acc no","acc.no","accessionnum"],
+  title: ["title","booktitle","name"],
+  author: ["author","authors","writer"],
+  publisher: ["publisher","publication"],
+  year: ["year","publicationyear","yearofpublication","pubyear"],
+  category: ["category","subject","subjectcategory"],
+  isbn: ["isbn","isbnno","isbnnumber"],
+  location: ["location","rack","racklocation","shelf"],
+  copies: ["copies","totalcopies","noofcopies","numberofcopies","qty","quantity"],
+  academicYear: ["academicyear","acadyear","yearadded","accessionyear","yearofaddition"]
+};
+function normalizeHeader(h){
+  return String(h||"").toLowerCase().replace(/[^a-z0-9]/g,"");
+}
+function buildHeaderMap(headers){
+  const map = {};
+  headers.forEach(h=>{
+    const nh = normalizeHeader(h);
+    for(const field in IMPORT_FIELD_MAP){
+      if(IMPORT_FIELD_MAP[field].includes(nh)){ map[h] = field; return; }
+    }
+  });
+  return map;
+}
+
+let __importRows = [];
+function openImportModal(){
+  __importRows = [];
+  openModal("Import titles from Excel/CSV", `
+    <p style="margin-top:0;font-size:13px;color:var(--ink-soft);">
+      Accepts .xlsx, .xls, or .csv. The first row should have column headers — common names like
+      "Accession No", "Title", "Author", "Publisher", "Year", "Category", "ISBN", "Location",
+      "Copies" and "Academic Year" are recognised automatically (any order, any case).
+    </p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+      <label class="btn btn-primary" style="cursor:pointer;">
+        Choose file
+        <input type="file" id="importFileInput" accept=".xlsx,.xls,.csv" style="display:none;">
+      </label>
+      <button class="btn btn-secondary" id="downloadTemplateBtn">Download template (.csv)</button>
+    </div>
+    <div id="importPreviewArea"></div>
+  `);
+  document.getElementById("downloadTemplateBtn").addEventListener("click", ()=>{
+    const rows = [
+      ["Accession No","Title","Author","Publisher","Year","Category","ISBN","Location","Copies","Academic Year"],
+      ["1001","Sample Title Here","Author Name","Publisher Name","2022","Physics","9780000000000","Rack A1","2",DB.settings.academicYear]
+    ];
+    downloadFile("library-import-template.csv", toCSV(rows), "text/csv");
+  });
+  document.getElementById("importFileInput").addEventListener("change", handleImportFile);
+}
+
+function handleImportFile(e){
+  const file = e.target.files[0];
+  if(!file) return;
+  if(typeof XLSX === "undefined"){
+    document.getElementById("importPreviewArea").innerHTML = `<div class="empty">Import needs an internet connection the first time it's used (to load the spreadsheet reader). Connect and try again.</div>`;
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = (ev)=>{
+    try{
+      const data = new Uint8Array(ev.target.result);
+      const wb = XLSX.read(data, {type:"array"});
+      const sheet = wb.Sheets[wb.SheetNames[0]];
+      const rows = XLSX.utils.sheet_to_json(sheet, {defval:""});
+      processImportRows(rows);
+    }catch(err){
+      document.getElementById("importPreviewArea").innerHTML = `<div class="empty">Couldn't read that file. Make sure it's a valid .xlsx, .xls or .csv file.</div>`;
+    }
+  };
+  reader.readAsArrayBuffer(file);
+}
+
+function processImportRows(rows){
+  if(!rows.length){
+    document.getElementById("importPreviewArea").innerHTML = `<div class="empty">No rows found in that file.</div>`;
+    return;
+  }
+  const headers = Object.keys(rows[0]);
+  const hmap = buildHeaderMap(headers);
+  if(!Object.values(hmap).includes("title")){
+    document.getElementById("importPreviewArea").innerHTML = `<div class="empty">Couldn't find a "Title" column — please check the headers and try again.</div>`;
+    return;
+  }
+  __importRows = rows.map(r=>{
+    const rec = {};
+    headers.forEach(h=>{ if(hmap[h]) rec[hmap[h]] = String(r[h]==null?"":r[h]).trim(); });
+    return rec;
+  }).filter(rec=>rec.title);
+
+  const skipped = rows.length - __importRows.length;
+  document.getElementById("importPreviewArea").innerHTML = `
+    <p style="font-size:13px;"><strong>${__importRows.length}</strong> title${__importRows.length===1?"":"s"} ready to import${skipped? ` (${skipped} row${skipped===1?"":"s"} skipped — no title found)`:""}.</p>
+    <div class="table-wrap" style="max-height:240px;overflow:auto;border:1px solid var(--line);border-radius:8px;">
+      <table>
+        <thead><tr><th>Acc. No</th><th>Title</th><th>Author</th><th>Copies</th><th>Acad. Year</th></tr></thead>
+        <tbody>
+          ${__importRows.slice(0,50).map(r=>`<tr><td class="mono">${escapeHtml(r.accNo||"(auto)")}</td><td>${escapeHtml(r.title)}</td><td>${escapeHtml(r.author||"—")}</td><td>${escapeHtml(r.copies||"1")}</td><td>${escapeHtml(r.academicYear||DB.settings.academicYear)}</td></tr>`).join("")}
+        </tbody>
+      </table>
+    </div>
+    ${__importRows.length>50? `<p style="font-size:12px;color:var(--ink-soft);">Showing first 50 rows — all ${__importRows.length} will be imported.</p>`:""}
+    <div class="form-actions">
+      <button class="btn btn-primary" id="confirmImportBtn">Import ${__importRows.length} title${__importRows.length===1?"":"s"}</button>
+      <button class="btn btn-secondary" id="cancelImportBtn">Cancel</button>
+    </div>
+  `;
+  document.getElementById("cancelImportBtn").addEventListener("click", closeModal);
+  document.getElementById("confirmImportBtn").addEventListener("click", commitImport);
+}
+
+function commitImport(){
+  let added = 0;
+  __importRows.forEach(r=>{
+    const copies = Math.max(1, parseInt(r.copies)||1);
+    DB.books.push({
+      id: uid("bk"),
+      accNo: r.accNo || nextAccNo(),
+      title: r.title,
+      author: r.author||"",
+      publisher: r.publisher||"",
+      year: r.year||"",
+      category: r.category||"",
+      isbn: r.isbn||"",
+      location: r.location||"",
+      academicYear: r.academicYear || DB.settings.academicYear,
+      copies,
+      available: copies
+    });
+    added++;
+  });
+  saveData();
+  closeModal();
+  toast(`Imported ${added} title${added===1?"":"s"} into the catalog.`);
+  render();
+}
+
+/* ============================== MEMBERS ============================== */
+let memberFilter = "";
+let memberStreamFilter = "";
+function renderMembers(){
+  const q = memberFilter.trim().toLowerCase();
+  const streams = [...new Set(DB.members.map(m=>m.stream).filter(Boolean))].sort();
+  const list = DB.members.filter(m=>{
+    if(memberStreamFilter && m.stream!==memberStreamFilter) return false;
+    if(!q) return true;
+    return [m.memberId,m.name,m.stream,m.classDept,m.contact].join(" ").toLowerCase().includes(q);
+  }).sort((a,b)=>a.name.localeCompare(b.name));
+
+  return `
+    <div class="view-head">
+      <h2>Members</h2>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-secondary" id="importMembersBtn">Import from Excel/CSV</button>
+        <button class="btn btn-primary" id="addMemberBtn">+ Register member</button>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-head">
+        <input type="text" id="memberSearch" placeholder="Search name, member ID, stream, class/dept, contact..." value="${escapeHtml(memberFilter)}" style="padding:7px 10px;border:1px solid var(--line);border-radius:7px;min-width:240px;font-size:13px;">
+        <div style="display:flex;gap:8px;">
+          ${streams.length ? `<select id="memberStreamFilter" style="padding:7px 10px;border:1px solid var(--line);border-radius:7px;font-size:13px;">
+            <option value="">All streams</option>
+            ${streams.map(s=>`<option value="${escapeHtml(s)}" ${memberStreamFilter===s?"selected":""}>${escapeHtml(s)}</option>`).join("")}
+          </select>` : ""}
+          <button class="btn btn-secondary btn-sm" id="exportMembersBtn">Export CSV</button>
+        </div>
+      </div>
+      <div class="panel-body table-wrap">
+        ${list.length ? `
+        <table>
+          <thead><tr><th>Member ID</th><th>Name</th><th>Type</th><th>Stream</th><th>Class / Sem</th><th>Acad. Year</th><th>Contact</th><th>Active issues</th><th></th></tr></thead>
+          <tbody>
+            ${list.map(m=>{
+              const active = activeTxnsForMember(m.id).length;
+              return `<tr>
+                <td class="mono">${escapeHtml(m.memberId)}</td>
+                <td>${escapeHtml(m.name)}</td>
+                <td>${escapeHtml(m.type)}</td>
+                <td>${escapeHtml(m.stream||"—")}</td>
+                <td>${escapeHtml(m.classDept||"—")}</td>
+                <td class="mono">${escapeHtml(m.academicYear||"—")}</td>
+                <td>${escapeHtml(m.contact||"—")}</td>
+                <td>${active}</td>
+                <td class="row-actions">
+                  <button class="btn btn-secondary btn-sm" data-edit-member="${m.id}">Edit</button>
+                  <button class="btn btn-danger btn-sm" data-del-member="${m.id}">Delete</button>
+                </td>
+              </tr>`;
+            }).join("")}
+          </tbody>
+        </table>` : `<div class="empty">No members registered yet. Register one, or import a list from Excel/CSV.</div>`}
+      </div>
+    </div>
+  `;
+}
+
+function memberFormHtml(member){
+  const m = member || {memberId: nextMemberCode_preview(), name:"",type:"Student",stream:"",classDept:"",contact:"",academicYear:DB.settings.academicYear};
+  return `
+    <form id="memberForm">
+      <div class="form-grid">
+        <div class="field"><label>Member ID</label><input name="memberId" required value="${escapeHtml(m.memberId)}"></div>
+        <div class="field"><label>Type</label>
+          <select name="type">
+            <option ${m.type==="Student"?"selected":""}>Student</option>
+            <option ${m.type==="Staff"?"selected":""}>Staff</option>
+          </select>
+        </div>
+        <div class="field full"><label>Full name</label><input name="name" required value="${escapeHtml(m.name)}"></div>
+        <div class="field">
+          <label>Stream</label>
+          <input name="stream" list="streamOptions" value="${escapeHtml(m.stream)}" placeholder="e.g. B.Sc.">
+          <datalist id="streamOptions">
+            <option value="B.A."><option value="B.Sc."><option value="B.Com."><option value="B.B.A."><option value="M.A.">
+          </datalist>
+        </div>
+        <div class="field"><label>Class / Semester</label><input name="classDept" value="${escapeHtml(m.classDept)}" placeholder="e.g. III Sem A"></div>
+        <div class="field"><label>Contact number</label><input name="contact" value="${escapeHtml(m.contact)}"></div>
+        <div class="field"><label>Academic year</label><input name="academicYear" value="${escapeHtml(m.academicYear||DB.settings.academicYear)}" placeholder="e.g. 2025-26"></div>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">${member? "Save changes":"Register member"}</button>
+        <button type="button" class="btn btn-secondary" id="cancelMemberForm">Cancel</button>
+      </div>
+    </form>
+  `;
+}
+function nextMemberCode_preview(){ return "MEM" + String(DB.settings.memberSeq||1).padStart(4,"0"); }
+
+function openMemberForm(memberId){
+  const member = memberId ? getMember(memberId) : null;
+  openModal(member? "Edit member" : "Register member", memberFormHtml(member));
+  document.getElementById("cancelMemberForm").onclick = closeModal;
+  document.getElementById("memberForm").onsubmit = (e)=>{
+    e.preventDefault();
+    const f = new FormData(e.target);
+    if(member){
+      member.memberId=f.get("memberId").trim(); member.name=f.get("name").trim();
+      member.type=f.get("type"); member.stream=f.get("stream").trim(); member.classDept=f.get("classDept").trim(); member.contact=f.get("contact").trim();
+      member.academicYear=f.get("academicYear").trim();
+      toast("Member updated.");
+    } else {
+      DB.members.push({
+        id: uid("mb"), memberId:f.get("memberId").trim()||nextMemberCode(), name:f.get("name").trim(),
+        type:f.get("type"), stream:f.get("stream").trim(), classDept:f.get("classDept").trim(), contact:f.get("contact").trim(),
+        academicYear:f.get("academicYear").trim()||DB.settings.academicYear
+      });
+      toast("Member registered.");
+    }
+    saveData(); closeModal(); render();
+  };
+}
+
+/* ============================== IMPORT MEMBERS FROM EXCEL/CSV ============================== */
+const IMPORT_MEMBER_FIELD_MAP = {
+  memberId: ["memberid","id","member id","regno","registerno","registrationno","rollno"],
+  name: ["name","fullname","studentname","membername"],
+  type: ["type","membertype","category"],
+  stream: ["stream","course","programme","program"],
+  classDept: ["classdept","class","semester","sem","section","department","dept","classsemester","classsem"],
+  contact: ["contact","contactno","phone","phonenumber","mobile","mobileno"],
+  academicYear: ["academicyear","acadyear","year","batch"]
+};
+function normalizeMemberHeader(h){ return normalizeHeader(h); }
+function buildMemberHeaderMap(headers){
+  const map = {};
+  headers.forEach(h=>{
+    const nh = normalizeMemberHeader(h);
+    for(const field in IMPORT_MEMBER_FIELD_MAP){
+      if(IMPORT_MEMBER_FIELD_MAP[field].includes(nh)){ map[h] = field; return; }
+    }
+  });
+  return map;
+}
+
+let __importMemberRows = [];
+function openImportMembersModal(){
+  __importMemberRows = [];
+  openModal("Import members from Excel/CSV", `
+    <p style="margin-top:0;font-size:13px;color:var(--ink-soft);">
+      Accepts .xlsx, .xls, or .csv. The first row should have column headers — common names like
+      "Member ID", "Name", "Type", "Stream", "Class/Semester", "Contact" and "Academic Year" are
+      recognised automatically (any order, any case). Useful for bringing in a full list at once —
+      including students from different streams in the same file, as long as each row has its own
+      Stream value.
+    </p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+      <label class="btn btn-primary" style="cursor:pointer;">
+        Choose file
+        <input type="file" id="importMemberFileInput" accept=".xlsx,.xls,.csv" style="display:none;">
+      </label>
+      <button class="btn btn-secondary" id="downloadMemberTemplateBtn">Download template (.csv)</button>
+    </div>
+    <div id="importMemberPreviewArea"></div>
+  `);
+  document.getElementById("downloadMemberTemplateBtn").addEventListener("click", ()=>{
+    const rows = [
+      ["Member ID","Name","Type","Stream","Class/Semester","Contact","Academic Year"],
+      ["MEM0101","Sample Student","Student","B.Sc.","III Sem A","9900000000",DB.settings.academicYear],
+      ["MEM0102","Sample Student Two","Student","B.A.","V Sem B","9900000001",DB.settings.academicYear]
+    ];
+    downloadFile("members-import-template.csv", toCSV(rows), "text/csv");
+  });
+  document.getElementById("importMemberFileInput").addEventListener("change", handleImportMemberFile);
+}
+
+function handleImportMemberFile(e){
+  const file = e.target.files[0];
+  if(!file) return;
+  if(typeof XLSX === "undefined"){
+    document.getElementById("importMemberPreviewArea").innerHTML = `<div class="empty">Import needs an internet connection the first time it's used (to load the spreadsheet reader). Connect and try again.</div>`;
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = (ev)=>{
+    try{
+      const data = new Uint8Array(ev.target.result);
+      const wb = XLSX.read(data, {type:"array"});
+      const sheet = wb.Sheets[wb.SheetNames[0]];
+      const rows = XLSX.utils.sheet_to_json(sheet, {defval:""});
+      processImportMemberRows(rows);
+    }catch(err){
+      document.getElementById("importMemberPreviewArea").innerHTML = `<div class="empty">Couldn't read that file. Make sure it's a valid .xlsx, .xls or .csv file.</div>`;
+    }
+  };
+  reader.readAsArrayBuffer(file);
+}
+
+function processImportMemberRows(rows){
+  if(!rows.length){
+    document.getElementById("importMemberPreviewArea").innerHTML = `<div class="empty">No rows found in that file.</div>`;
+    return;
+  }
+  const headers = Object.keys(rows[0]);
+  const hmap = buildMemberHeaderMap(headers);
+  if(!Object.values(hmap).includes("name")){
+    document.getElementById("importMemberPreviewArea").innerHTML = `<div class="empty">Couldn't find a "Name" column — please check the headers and try again.</div>`;
+    return;
+  }
+  __importMemberRows = rows.map(r=>{
+    const rec = {};
+    headers.forEach(h=>{ if(hmap[h]) rec[hmap[h]] = String(r[h]==null?"":r[h]).trim(); });
+    return rec;
+  }).filter(rec=>rec.name);
+
+  const skipped = rows.length - __importMemberRows.length;
+  const streamCounts = {};
+  __importMemberRows.forEach(r=>{ const s=r.stream||"Unspecified"; streamCounts[s]=(streamCounts[s]||0)+1; });
+  const streamSummary = Object.entries(streamCounts).map(([s,c])=>`${escapeHtml(s)} (${c})`).join(", ");
+
+  document.getElementById("importMemberPreviewArea").innerHTML = `
+    <p style="font-size:13px;"><strong>${__importMemberRows.length}</strong> member${__importMemberRows.length===1?"":"s"} ready to import${skipped? ` (${skipped} row${skipped===1?"":"s"} skipped — no name found)`:""}.</p>
+    <p style="font-size:12px;color:var(--ink-soft);">By stream: ${streamSummary||"—"}</p>
+    <div class="table-wrap" style="max-height:240px;overflow:auto;border:1px solid var(--line);border-radius:8px;">
+      <table>
+        <thead><tr><th>Member ID</th><th>Name</th><th>Type</th><th>Stream</th><th>Class/Sem</th></tr></thead>
+        <tbody>
+          ${__importMemberRows.slice(0,50).map(r=>`<tr><td class="mono">${escapeHtml(r.memberId||"(auto)")}</td><td>${escapeHtml(r.name)}</td><td>${escapeHtml(r.type||"Student")}</td><td>${escapeHtml(r.stream||"—")}</td><td>${escapeHtml(r.classDept||"—")}</td></tr>`).join("")}
+        </tbody>
+      </table>
+    </div>
+    ${__importMemberRows.length>50? `<p style="font-size:12px;color:var(--ink-soft);">Showing first 50 rows — all ${__importMemberRows.length} will be imported.</p>`:""}
+    <div class="form-actions">
+      <button class="btn btn-primary" id="confirmImportMembersBtn">Import ${__importMemberRows.length} member${__importMemberRows.length===1?"":"s"}</button>
+      <button class="btn btn-secondary" id="cancelImportMembersBtn">Cancel</button>
+    </div>
+  `;
+  document.getElementById("cancelImportMembersBtn").addEventListener("click", closeModal);
+  document.getElementById("confirmImportMembersBtn").addEventListener("click", commitImportMembers);
+}
+
+function commitImportMembers(){
+  let added = 0;
+  __importMemberRows.forEach(r=>{
+    const type = /staff/i.test(r.type) ? "Staff" : "Student";
+    DB.members.push({
+      id: uid("mb"),
+      memberId: r.memberId || nextMemberCode(),
+      name: r.name,
+      type,
+      stream: r.stream||"",
+      classDept: r.classDept||"",
+      contact: r.contact||"",
+      academicYear: r.academicYear || DB.settings.academicYear
+    });
+    added++;
+  });
+  saveData();
+  closeModal();
+  toast(`Imported ${added} member${added===1?"":"s"}.`);
+  render();
+}
+
+/* ============================== CIRCULATION ============================== */
+let circTab = "issue";
+function renderCirculation(){
+  const active = [...DB.transactions].filter(t=>!t.returnDate).sort((a,b)=>a.dueDate.localeCompare(b.dueDate));
+  return `
+    <div class="view-head"><h2>Circulation</h2><span class="hint">Loan period ${DB.settings.loanDays} days · Fine ${money(DB.settings.finePerDay)}/day late · Max ${DB.settings.maxBooks} books/member</span></div>
+    <div class="tabs">
+      <button data-ctab="issue" class="${circTab==='issue'?'active':''}">Issue a book</button>
+      <button data-ctab="return" class="${circTab==='return'?'active':''}">Return / renew</button>
+      <button data-ctab="active" class="${circTab==='active'?'active':''}">All active issues (${active.length})</button>
+    </div>
+    <div id="circContent">${circTab==="issue"?renderIssueForm():circTab==="return"?renderReturnPanel():renderActiveTable(active)}</div>
+  `;
+}
+
+function renderIssueForm(){
+  return `
+    <div class="panel"><div class="panel-body">
+      <form id="issueForm">
+        <div class="form-grid">
+          <div class="field full">
+            <label>Book (accession no. or title)</label>
+            <input list="bookOptions" name="bookQuery" id="issueBookQuery" placeholder="Start typing..." required autocomplete="off">
+            <datalist id="bookOptions">
+              ${DB.books.filter(b=>b.available>0).map(b=>`<option value="${escapeHtml(b.accNo)} — ${escapeHtml(b.title)}">`).join("")}
+            </datalist>
+          </div>
+          <div class="field full">
+            <label>Member (ID or name)</label>
+            <input list="memberOptions" name="memberQuery" id="issueMemberQuery" placeholder="Start typing..." required autocomplete="off">
+            <datalist id="memberOptions">
+              ${DB.members.map(m=>`<option value="${escapeHtml(m.memberId)} — ${escapeHtml(m.name)}">`).join("")}
+            </datalist>
+          </div>
+          <div class="field"><label>Issue date</label><input type="date" name="issueDate" value="${todayISO()}" required></div>
+          <div class="field"><label>Due date</label><input type="date" name="dueDate" value="${addDaysISO(todayISO(), DB.settings.loanDays)}" required></div>
+        </div>
+        <div class="form-actions"><button type="submit" class="btn btn-primary">Issue book</button></div>
+      </form>
+    </div></div>
+  `;
+}
+
+function matchBookFromQuery(q){
+  if(!q) return null;
+  const accPart = q.split("—")[0].trim();
+  return DB.books.find(b=>b.accNo===accPart) ||
+         DB.books.find(b=>b.accNo.toLowerCase()===q.toLowerCase()) ||
+         DB.books.find(b=>(b.accNo+" — "+b.title).toLowerCase()===q.toLowerCase()) ||
+         DB.books.find(b=>b.title.toLowerCase()===q.toLowerCase());
+}
+function matchMemberFromQuery(q){
+  if(!q) return null;
+  const idPart = q.split("—")[0].trim();
+  return DB.members.find(m=>m.memberId===idPart) ||
+         DB.members.find(m=>m.memberId.toLowerCase()===q.toLowerCase()) ||
+         DB.members.find(m=>(m.memberId+" — "+m.name).toLowerCase()===q.toLowerCase()) ||
+         DB.members.find(m=>m.name.toLowerCase()===q.toLowerCase());
+}
+
+function renderReturnPanel(){
+  const active = [...DB.transactions].filter(t=>!t.returnDate).sort((a,b)=>a.dueDate.localeCompare(b.dueDate));
+  return `
+    <div class="panel"><div class="panel-body">
+      <div class="form-grid" style="margin-bottom:14px;">
+        <div class="field full">
+          <label>Find by book or member</label>
+          <input type="text" id="returnFilter" placeholder="Type accession no, title, member ID or name..." autocomplete="off">
+        </div>
+      </div>
+      <div id="returnList" class="table-wrap">${renderReturnRows(active)}</div>
+    </div></div>
+  `;
+}
+function renderReturnRows(list){
+  if(!list.length) return `<div class="empty">No active issues match.</div>`;
+  return `
+    <table>
+      <thead><tr><th>Book</th><th>Member</th><th>Issued</th><th>Due</th><th>Status</th><th></th></tr></thead>
+      <tbody>
+        ${list.map(t=>{
+          const b=getBook(t.bookId), m=getMember(t.memberId);
+          const od = isOverdue(t);
+          const fine = computeFine(t);
+          return `<tr>
+            <td>${escapeHtml(b?b.title:"—")}<div class="mono" style="font-size:11px;color:var(--ink-soft);">${escapeHtml(b?b.accNo:"")}</div></td>
+            <td>${escapeHtml(m?m.name:"—")}<div class="mono" style="font-size:11px;color:var(--ink-soft);">${escapeHtml(m?m.memberId:"")}</div></td>
+            <td class="mono">${fmtDate(t.issueDate)}</td>
+            <td class="mono">${fmtDate(t.dueDate)}</td>
+            <td>${od? `<span class="badge badge-bad">Overdue · ${money(fine)} fine</span>` : `<span class="badge badge-ok">On time</span>`}</td>
+            <td class="row-actions">
+              <button class="btn btn-success btn-sm" data-return-txn="${t.id}">Return</button>
+              ${!od ? `<button class="btn btn-secondary btn-sm" data-renew-txn="${t.id}">Renew</button>` : ""}
+            </td>
+          </tr>`;
+        }).join("")}
+      </tbody>
+    </table>
+  `;
+}
+function renderActiveTable(active){
+  return `<div class="panel"><div class="panel-body table-wrap">${renderReturnRows(active)}</div></div>`;
+}
+
+function doIssue(bookQuery, memberQuery, issueDate, dueDate){
+  const book = matchBookFromQuery(bookQuery);
+  const member = matchMemberFromQuery(memberQuery);
+  if(!book){ toast("Couldn't find that book. Pick one from the suggestions."); return; }
+  if(!member){ toast("Couldn't find that member. Pick one from the suggestions."); return; }
+  if(book.available <= 0){ toast("No copies of this title are available right now."); return; }
+  const activeCount = activeTxnsForMember(member.id).length;
+  if(activeCount >= DB.settings.maxBooks){ toast(`${member.name} already has the maximum of ${DB.settings.maxBooks} books issued.`); return; }
+  book.available -= 1;
+  DB.transactions.push({
+    id: uid("tx"), bookId: book.id, memberId: member.id, issueDate, dueDate,
+    returnDate:null, fine:0, finePaid:false, renewals:0
+  });
+  saveData();
+  toast(`Issued "${book.title}" to ${member.name}. Due ${fmtDate(dueDate)}.`);
+  render();
+}
+
+function doReturn(txnId, returnDate, finePaid){
+  const t = DB.transactions.find(x=>x.id===txnId);
+  if(!t) return;
+  const fine = computeFine(t, returnDate);
+  t.returnDate = returnDate;
+  t.fine = fine;
+  t.finePaid = fine>0 ? !!finePaid : true;
+  const book = getBook(t.bookId);
+  if(book) book.available += 1;
+  saveData();
+  toast(fine>0 ? `Returned. Fine due: ${money(fine)}.` : "Returned — no fine.");
+  render();
+}
+
+function doRenew(txnId){
+  const t = DB.transactions.find(x=>x.id===txnId);
+  if(!t) return;
+  if(isOverdue(t)){ toast("Overdue books must be returned, not renewed."); return; }
+  if((t.renewals||0) >= DB.settings.maxRenewals){ toast(`Renewal limit (${DB.settings.maxRenewals}) reached for this issue.`); return; }
+  t.dueDate = addDaysISO(t.dueDate, DB.settings.loanDays);
+  t.renewals = (t.renewals||0)+1;
+  saveData();
+  toast(`Renewed. New due date ${fmtDate(t.dueDate)}.`);
+  render();
+}
+
+/* ============================== FINES ============================== */
+function renderFines(){
+  const finedTxns = DB.transactions.filter(t=>t.fine>0).sort((a,b)=>(b.returnDate||"").localeCompare(a.returnDate||""));
+  const totalCollected = finedTxns.filter(t=>t.finePaid).reduce((s,t)=>s+Number(t.fine),0);
+  const totalOutstanding = finedTxns.filter(t=>!t.finePaid).reduce((s,t)=>s+Number(t.fine),0);
+  return `
+    <div class="view-head"><h2>Fines</h2></div>
+    <div class="stat-grid">
+      <div class="stat-card alt"><div class="num">${money(totalCollected)}</div><div class="lbl">Total collected</div></div>
+      <div class="stat-card warn"><div class="num">${money(totalOutstanding)}</div><div class="lbl">Outstanding</div></div>
+      <div class="stat-card"><div class="num">${money(DB.settings.finePerDay)}</div><div class="lbl">Rate per day late</div></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h3>Fine register</h3></div>
+      <div class="panel-body table-wrap">
+        ${finedTxns.length ? `
+        <table>
+          <thead><tr><th>Book</th><th>Member</th><th>Due</th><th>Returned</th><th>Fine</th><th>Status</th><th></th></tr></thead>
+          <tbody>
+            ${finedTxns.map(t=>{
+              const b=getBook(t.bookId), m=getMember(t.memberId);
+              return `<tr>
+                <td>${escapeHtml(b?b.title:"—")}</td>
+                <td>${escapeHtml(m?m.name:"—")}</td>
+                <td class="mono">${fmtDate(t.dueDate)}</td>
+                <td class="mono">${fmtDate(t.returnDate)}</td>
+                <td>${money(t.fine)}</td>
+                <td>${t.finePaid? `<span class="badge badge-ok">Paid</span>` : `<span class="badge badge-bad">Unpaid</span>`}</td>
+                <td>${!t.finePaid? `<button class="btn btn-success btn-sm" data-mark-paid="${t.id}">Mark paid</button>` : ""}</td>
+              </tr>`;
+            }).join("")}
+          </tbody>
+        </table>` : `<div class="empty">No fines recorded yet.</div>`}
+      </div>
+    </div>
+  `;
+}
+
+/* ============================== REPORTS ============================== */
+let reportTab = "daily";
+function renderReports(){
+  return `
+    <div class="view-head"><h2>Reports</h2></div>
+    <div class="tabs">
+      <button data-rtab="daily" class="${reportTab==='daily'?'active':''}">Circulation register</button>
+      <button data-rtab="overdue" class="${reportTab==='overdue'?'active':''}">Overdue</button>
+      <button data-rtab="stock" class="${reportTab==='stock'?'active':''}">Stock register</button>
+      <button data-rtab="member" class="${reportTab==='member'?'active':''}">Member history</button>
+    </div>
+    <div id="reportContent">${renderReportBody()}</div>
+  `;
+}
+function renderReportBody(){
+  if(reportTab==="daily") return renderDailyReport();
+  if(reportTab==="overdue") return renderOverdueReport();
+  if(reportTab==="stock") return renderStockReport();
+  return renderMemberHistoryReport();
+}
+function renderDailyReport(){
+  const today = todayISO();
+  const from = window.__regFrom || today;
+  const to = window.__regTo || today;
+  const rows = DB.transactions.filter(t=>(t.issueDate>=from && t.issueDate<=to) || (t.returnDate && t.returnDate>=from && t.returnDate<=to));
+  const rangeLabel = from===to ? fmtDate(from) : `${fmtDate(from)} – ${fmtDate(to)}`;
+  return `
+    <div class="panel">
+      <div class="panel-head no-print">
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <label style="font-size:12px;color:var(--ink-soft);">From <input type="date" id="regFromDate" value="${from}" style="margin-left:4px;"></label>
+          <label style="font-size:12px;color:var(--ink-soft);">To <input type="date" id="regToDate" value="${to}" style="margin-left:4px;"></label>
+          <button class="btn btn-secondary btn-sm" id="regTodayBtn">Today</button>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-secondary btn-sm" id="printDaily">Print</button>
+          <button class="btn btn-secondary btn-sm" id="exportDaily">Export CSV</button>
+        </div>
+      </div>
+      <div class="panel-body table-wrap">
+        <h3 style="margin-top:0;">Circulation register — ${rangeLabel}</h3>
+        ${rows.length ? `
+        <table>
+          <thead><tr><th>Acc. No</th><th>Title</th><th>Member</th><th>Issued</th><th>Returned</th><th>Fine</th></tr></thead>
+          <tbody>
+            ${rows.map(t=>{
+              const b=getBook(t.bookId), m=getMember(t.memberId);
+              const issuedInRange = t.issueDate>=from && t.issueDate<=to;
+              const returnedInRange = t.returnDate && t.returnDate>=from && t.returnDate<=to;
+              return `<tr>
+                <td class="mono">${escapeHtml(b?b.accNo:"—")}</td>
+                <td>${escapeHtml(b?b.title:"—")}</td>
+                <td>${escapeHtml(m?(m.name+" ("+m.memberId+")"):"—")}</td>
+                <td class="mono">${issuedInRange? fmtDate(t.issueDate): "—"}</td>
+                <td class="mono">${returnedInRange? fmtDate(t.returnDate): "—"}</td>
+                <td>${returnedInRange && t.fine>0? money(t.fine) : "—"}</td>
+              </tr>`;
+            }).join("")}
+          </tbody>
+        </table>`: `<div class="empty">No circulation activity in this date range.</div>`}
+      </div>
+    </div>
+  `;
+}
+function renderOverdueReport(){
+  const overdue = DB.transactions.filter(isOverdue).sort((a,b)=>a.dueDate.localeCompare(b.dueDate));
+  return `
+    <div class="panel">
+      <div class="panel-head no-print">
+        <span class="hint">${overdue.length} overdue</span>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-secondary btn-sm" id="printOverdue">Print</button>
+          <button class="btn btn-secondary btn-sm" id="exportOverdue">Export CSV</button>
+        </div>
+      </div>
+      <div class="panel-body table-wrap">
+        <h3 style="margin-top:0;">Overdue books report — as on ${fmtDate(todayISO())} (${overdue.length})</h3>
+        ${overdue.length ? `
+        <table>
+          <thead><tr><th>Book</th><th>Member</th><th>Contact</th><th>Due date</th><th>Days late</th><th>Fine so far</th></tr></thead>
+          <tbody>
+            ${overdue.map(t=>{
+              const b=getBook(t.bookId), m=getMember(t.memberId);
+              return `<tr>
+                <td>${escapeHtml(b?b.title:"—")}</td>
+                <td>${escapeHtml(m?m.name:"—")}</td>
+                <td>${escapeHtml(m?m.contact:"—")}</td>
+                <td class="mono">${fmtDate(t.dueDate)}</td>
+                <td>${daysBetween(t.dueDate, todayISO())}</td>
+                <td>${money(computeFine(t))}</td>
+              </tr>`;
+            }).join("")}
+          </tbody>
+        </table>`: `<div class="empty">Nothing overdue. Well kept shelves.</div>`}
+      </div>
+    </div>
+  `;
+}
+function renderStockReport(){
+  const years = [...new Set(DB.books.map(b=>b.academicYear).filter(Boolean))].sort().reverse();
+  const yf = window.__stockYearFilter || "";
+  const filtered = yf ? DB.books.filter(b=>b.academicYear===yf) : DB.books;
+
+  const totalTitles = filtered.length;
+  const totalCopies = filtered.reduce((s,b)=>s+Number(b.copies||0),0);
+  const totalAvailable = filtered.reduce((s,b)=>s+Number(b.available||0),0);
+  const totalIssued = totalCopies - totalAvailable;
+
+  const byCategory = {};
+  filtered.forEach(b=>{
+    const c = b.category || "Uncategorised";
+    if(!byCategory[c]) byCategory[c] = {titles:0, copies:0};
+    byCategory[c].titles += 1;
+    byCategory[c].copies += Number(b.copies||0);
+  });
+  const categoryRows = Object.entries(byCategory).sort((a,b)=>a[0].localeCompare(b[0]));
+
+  return `
+    <div class="panel">
+      <div class="panel-head no-print">
+        <span class="hint">${totalTitles} title${totalTitles===1?"":"s"}${yf? ` · ${escapeHtml(yf)}`:""}</span>
+        <div style="display:flex;gap:8px;">
+          ${years.length? `<select id="stockYearFilter" style="padding:6px 10px;border:1px solid var(--line);border-radius:7px;font-size:13px;">
+            <option value="">All academic years</option>
+            ${years.map(y=>`<option value="${escapeHtml(y)}" ${yf===y?"selected":""}>${escapeHtml(y)}</option>`).join("")}
+          </select>` : ""}
+          <button class="btn btn-secondary btn-sm" id="printStock">Print</button>
+          <button class="btn btn-secondary btn-sm" id="exportStock">Export CSV</button>
+        </div>
+      </div>
+      <div class="panel-body">
+        <h3 style="margin-top:0;">Stock report${yf? ` — ${escapeHtml(yf)}`:""}</h3>
+        <div class="stat-grid" style="margin-bottom:18px;">
+          <div class="stat-card"><div class="num">${totalTitles}</div><div class="lbl">Titles</div></div>
+          <div class="stat-card alt"><div class="num">${totalCopies}</div><div class="lbl">Total copies</div></div>
+          <div class="stat-card alt"><div class="num">${totalAvailable}</div><div class="lbl">Available now</div></div>
+          <div class="stat-card warn"><div class="num">${totalIssued}</div><div class="lbl">Currently issued</div></div>
+        </div>
+
+        ${categoryRows.length ? `
+        <h3 style="font-size:14px;margin:0 0 8px;">By category / subject</h3>
+        <div class="table-wrap" style="margin-bottom:20px;">
+          <table>
+            <thead><tr><th>Category</th><th>Titles</th><th>Copies</th></tr></thead>
+            <tbody>
+              ${categoryRows.map(([c,v])=>`<tr><td>${escapeHtml(c)}</td><td>${v.titles}</td><td>${v.copies}</td></tr>`).join("")}
+            </tbody>
+          </table>
+        </div>` : ""}
+
+        <h3 style="font-size:14px;margin:0 0 8px;">Full listing — ${totalTitles} title${totalTitles===1?"":"s"}</h3>
+        <div class="table-wrap">
+        ${filtered.length ? `
+        <table>
+          <thead><tr><th>Acc. No</th><th>Title</th><th>Author</th><th>Category</th><th>Acad. Year</th><th>Total</th><th>Available</th><th>Issued</th></tr></thead>
+          <tbody>
+            ${[...filtered].sort((a,b)=>a.accNo.localeCompare(b.accNo)).map(b=>`
+              <tr>
+                <td class="mono">${escapeHtml(b.accNo)}</td>
+                <td>${escapeHtml(b.title)}</td>
+                <td>${escapeHtml(b.author)}</td>
+                <td>${escapeHtml(b.category||"—")}</td>
+                <td class="mono">${escapeHtml(b.academicYear||"—")}</td>
+                <td>${b.copies}</td>
+                <td>${b.available}</td>
+                <td>${b.copies-b.available}</td>
+              </tr>`).join("")}
+          </tbody>
+        </table>`: `<div class="empty">No titles match.</div>`}
+        </div>
+      </div>
+    </div>
+  `;
+}
+function renderMemberHistoryReport(){
+  const sel = window.__memberHistorySel || "";
+  const txns = sel ? DB.transactions.filter(t=>t.memberId===sel).sort((a,b)=>b.issueDate.localeCompare(a.issueDate)) : [];
+  const member = sel ? getMember(sel) : null;
+  return `
+    <div class="panel">
+      <div class="panel-head no-print">
+        <select id="memberHistorySelect" style="padding:7px 10px;border:1px solid var(--line);border-radius:7px;min-width:240px;">
+          <option value="">Select a member...</option>
+          ${DB.members.map(m=>`<option value="${m.id}" ${sel===m.id?"selected":""}>${escapeHtml(m.name)} (${escapeHtml(m.memberId)}${m.stream? " · "+escapeHtml(m.stream):""})</option>`).join("")}
+        </select>
+        ${sel? `<button class="btn btn-secondary btn-sm" id="printMemberHistory">Print</button>` : ""}
+      </div>
+      <div class="panel-body table-wrap">
+        ${!sel ? `<div class="empty">Choose a member to see their borrowing history.</div>` :
+          `<h3 style="margin-top:0;">${escapeHtml(member?member.name:"")} — borrowing history</h3>
+          ${txns.length? `
+          <table>
+            <thead><tr><th>Book</th><th>Issued</th><th>Due</th><th>Returned</th><th>Fine</th></tr></thead>
+            <tbody>
+              ${txns.map(t=>{
+                const b=getBook(t.bookId);
+                return `<tr>
+                  <td>${escapeHtml(b?b.title:"—")}</td>
+                  <td class="mono">${fmtDate(t.issueDate)}</td>
+                  <td class="mono">${fmtDate(t.dueDate)}</td>
+                  <td class="mono">${t.returnDate? fmtDate(t.returnDate): `<span class="badge badge-warn">Not returned</span>`}</td>
+                  <td>${t.fine>0? money(t.fine): "—"}</td>
+                </tr>`;
+              }).join("")}
+            </tbody>
+          </table>` : `<div class="empty">No borrowing history for this member yet.</div>`}`
+        }
+      </div>
+    </div>
+  `;
+}
+
+/* ============================== SETTINGS ============================== */
+function renderSettings(){
+  const s = DB.settings;
+  return `
+    <div class="view-head"><h2>Settings</h2></div>
+    <div class="panel">
+      <div class="panel-head"><h3>Library details</h3></div>
+      <div class="panel-body">
+        <form id="settingsForm">
+          <div class="form-grid">
+            <div class="field full"><label>College / institution name</label><input name="collegeName" value="${escapeHtml(s.collegeName)}"></div>
+            <div class="field"><label>Place</label><input name="place" value="${escapeHtml(s.place)}"></div>
+            <div class="field"><label>Library name (shown as heading)</label><input name="libraryName" value="${escapeHtml(s.libraryName||"Library")}" placeholder="e.g. Library, Central Library"></div>
+            <div class="field"><label>Current academic year</label><input name="academicYear" value="${escapeHtml(s.academicYear)}" placeholder="e.g. 2025-26"></div>
+            <div class="field"><label>Accession no. prefix (optional)</label><input name="accPrefix" value="${escapeHtml(s.accPrefix)}" placeholder="e.g. LIB-"></div>
+            <div class="field"><label>Loan period (days)</label><input name="loanDays" type="number" min="1" value="${s.loanDays}"></div>
+            <div class="field"><label>Fine per day late (₹)</label><input name="finePerDay" type="number" min="0" step="0.5" value="${s.finePerDay}"></div>
+            <div class="field"><label>Max books per member</label><input name="maxBooks" type="number" min="1" value="${s.maxBooks}"></div>
+            <div class="field"><label>Max renewals per issue</label><input name="maxRenewals" type="number" min="0" value="${s.maxRenewals}"></div>
+          </div>
+          <div class="form-actions"><button type="submit" class="btn btn-primary">Save settings</button></div>
+        </form>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h3>Backup &amp; restore</h3></div>
+      <div class="panel-body">
+        <p style="margin-top:0;font-size:13px;color:var(--ink-soft);">All data is stored only on this device. Back up regularly, especially before clearing browser data or switching devices.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn btn-secondary" id="backupBtn">Download backup (.json)</button>
+          <label class="btn btn-secondary" style="cursor:pointer;">
+            Restore from backup
+            <input type="file" id="restoreInput" accept="application/json" style="display:none;">
+          </label>
+          <button class="btn btn-danger" id="resetBtn">Erase all data</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+/* ============================== GLOBAL SEARCH ============================== */
+function renderGlobalSearch(q){
+  const box = document.getElementById("searchResults");
+  if(!q){ box.style.display="none"; box.innerHTML=""; return; }
+  const ql = q.toLowerCase();
+  const books = DB.books.filter(b=>[b.accNo,b.title,b.author].join(" ").toLowerCase().includes(ql)).slice(0,5);
+  const members = DB.members.filter(m=>[m.memberId,m.name].join(" ").toLowerCase().includes(ql)).slice(0,5);
+  if(!books.length && !members.length){ box.style.display="block"; box.innerHTML = `<div class="sr-item">No matches.</div>`; return; }
+  box.innerHTML = [
+    ...books.map(b=>`<div class="sr-item" data-goto-book="${b.id}"><span class="sr-tag">Book</span>${escapeHtml(b.title)} <span class="mono" style="color:var(--ink-soft);">(${escapeHtml(b.accNo)})</span></div>`),
+    ...members.map(m=>`<div class="sr-item" data-goto-member="${m.id}"><span class="sr-tag">Member</span>${escapeHtml(m.name)} <span class="mono" style="color:var(--ink-soft);">(${escapeHtml(m.memberId)})</span></div>`)
+  ].join("");
+  box.style.display="block";
+}
+
+/* ============================== EVENT WIRING ============================== */
+function attachViewHandlers(){
+  const root = document.getElementById("viewRoot");
+
+  // Dashboard quick actions
+  root.querySelectorAll("[data-action]").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      const a = btn.dataset.action;
+      if(a==="go-issue"){ navigate("circulation"); circTab="issue"; render(); }
+      if(a==="go-return"){ navigate("circulation"); circTab="return"; render(); }
+      if(a==="go-add-book"){ navigate("catalog"); setTimeout(()=>openBookForm(), 30); }
+      if(a==="go-add-member"){ navigate("members"); setTimeout(()=>openMemberForm(), 30); }
+      if(a==="go-stock-report"){ navigate("reports"); reportTab="stock"; render(); }
+    });
+  });
+
+  // Catalog
+  const addBookBtn = document.getElementById("addBookBtn");
+  if(addBookBtn) addBookBtn.addEventListener("click", ()=>openBookForm());
+  const importBooksBtn = document.getElementById("importBooksBtn");
+  if(importBooksBtn) importBooksBtn.addEventListener("click", openImportModal);
+  const catalogStockReportBtn = document.getElementById("catalogStockReportBtn");
+  if(catalogStockReportBtn) catalogStockReportBtn.addEventListener("click", ()=>{ navigate("reports"); reportTab="stock"; render(); });
+  const catSearch = document.getElementById("catalogSearch");
+  if(catSearch) catSearch.addEventListener("input", (e)=>{ catalogFilter = e.target.value; render(); });
+  const catYearFilter = document.getElementById("catalogYearFilter");
+  if(catYearFilter) catYearFilter.addEventListener("change", (e)=>{ catalogYearFilter = e.target.value; render(); });
+  root.querySelectorAll("[data-edit-book]").forEach(b=>b.addEventListener("click", ()=>openBookForm(b.dataset.editBook)));
+  root.querySelectorAll("[data-del-book]").forEach(b=>b.addEventListener("click", ()=>{
+    const book = getBook(b.dataset.delBook);
+    if(book.copies !== book.available){ toast("Can't delete — some copies are currently issued."); return; }
+    confirmAction(`Delete "${book.title}" from the catalog? This cannot be undone.`, ()=>{
+      DB.books = DB.books.filter(x=>x.id!==book.id);
+      saveData(); toast("Title deleted."); render();
+    });
+  }));
+  const exportCatalogBtn = document.getElementById("exportCatalogBtn");
+  if(exportCatalogBtn) exportCatalogBtn.addEventListener("click", ()=>{
+    const rows = [["Accession No","Title","Author","Publisher","Year","Category","ISBN","Location","Academic Year","Total Copies","Available"]]
+      .concat(DB.books.map(b=>[b.accNo,b.title,b.author,b.publisher,b.year,b.category,b.isbn,b.location,b.academicYear,b.copies,b.available]));
+    downloadFile("catalog.csv", toCSV(rows), "text/csv");
+  });
+
+  // Members
+  const addMemberBtn = document.getElementById("addMemberBtn");
+  if(addMemberBtn) addMemberBtn.addEventListener("click", ()=>openMemberForm());
+  const importMembersBtn = document.getElementById("importMembersBtn");
+  if(importMembersBtn) importMembersBtn.addEventListener("click", openImportMembersModal);
+  const memSearch = document.getElementById("memberSearch");
+  if(memSearch) memSearch.addEventListener("input", (e)=>{ memberFilter = e.target.value; render(); });
+  const memStreamFilter = document.getElementById("memberStreamFilter");
+  if(memStreamFilter) memStreamFilter.addEventListener("change", (e)=>{ memberStreamFilter = e.target.value; render(); });
+  root.querySelectorAll("[data-edit-member]").forEach(b=>b.addEventListener("click", ()=>openMemberForm(b.dataset.editMember)));
+  root.querySelectorAll("[data-del-member]").forEach(b=>b.addEventListener("click", ()=>{
+    const member = getMember(b.dataset.delMember);
+    if(activeTxnsForMember(member.id).length){ toast("Can't delete — this member has books currently issued."); return; }
+    confirmAction(`Remove "${member.name}" from members?`, ()=>{
+      DB.members = DB.members.filter(x=>x.id!==member.id);
+      saveData(); toast("Member removed."); render();
+    });
+  }));
+  const exportMembersBtn = document.getElementById("exportMembersBtn");
+  if(exportMembersBtn) exportMembersBtn.addEventListener("click", ()=>{
+    const rows = [["Member ID","Name","Type","Stream","Class/Semester","Academic Year","Contact"]]
+      .concat(DB.members.map(m=>[m.memberId,m.name,m.type,m.stream,m.classDept,m.academicYear,m.contact]));
+    downloadFile("members.csv", toCSV(rows), "text/csv");
+  });
+
+  // Circulation tabs
+  root.querySelectorAll("[data-ctab]").forEach(b=>b.addEventListener("click", ()=>{ circTab=b.dataset.ctab; render(); }));
+  const issueForm = document.getElementById("issueForm");
+  if(issueForm) issueForm.addEventListener("submit", (e)=>{
+    e.preventDefault();
+    const f = new FormData(e.target);
+    doIssue(f.get("bookQuery").trim(), f.get("memberQuery").trim(), f.get("issueDate"), f.get("dueDate"));
+  });
+  const returnFilter = document.getElementById("returnFilter");
+  if(returnFilter) returnFilter.addEventListener("input", (e)=>{
+    const ql = e.target.value.toLowerCase();
+    const active = DB.transactions.filter(t=>!t.returnDate).sort((a,b)=>a.dueDate.localeCompare(b.dueDate)).filter(t=>{
+      if(!ql) return true;
+      const b=getBook(t.bookId), m=getMember(t.memberId);
+      return [b?.accNo,b?.title,m?.memberId,m?.name].join(" ").toLowerCase().includes(ql);
+    });
+    document.getElementById("returnList").innerHTML = renderReturnRows(active);
+    wireReturnRowButtons();
+  });
+  wireReturnRowButtons();
+
+  // Fines
+  root.querySelectorAll("[data-mark-paid]").forEach(b=>b.addEventListener("click", ()=>{
+    const t = DB.transactions.find(x=>x.id===b.dataset.markPaid);
+    t.finePaid = true; saveData(); toast("Fine marked as paid."); render();
+  }));
+
+  // Reports
+  root.querySelectorAll("[data-rtab]").forEach(b=>b.addEventListener("click", ()=>{ reportTab=b.dataset.rtab; render(); }));
+  wireReportButtons();
+
+  // Settings
+  const settingsForm = document.getElementById("settingsForm");
+  if(settingsForm) settingsForm.addEventListener("submit", (e)=>{
+    e.preventDefault();
+    const f = new FormData(e.target);
+    DB.settings.collegeName = f.get("collegeName").trim();
+    DB.settings.place = f.get("place").trim();
+    DB.settings.libraryName = f.get("libraryName").trim() || "Library";
+    DB.settings.academicYear = f.get("academicYear").trim() || currentAcademicYear();
+    DB.settings.accPrefix = f.get("accPrefix").trim();
+    DB.settings.loanDays = Math.max(1, parseInt(f.get("loanDays"))||14);
+    DB.settings.finePerDay = Math.max(0, parseFloat(f.get("finePerDay"))||0);
+    DB.settings.maxBooks = Math.max(1, parseInt(f.get("maxBooks"))||3);
+    DB.settings.maxRenewals = Math.max(0, parseInt(f.get("maxRenewals"))||0);
+    saveData(); applyBranding(); toast("Settings saved."); render();
+  });
+  const backupBtn = document.getElementById("backupBtn");
+  if(backupBtn) backupBtn.addEventListener("click", downloadBackupNow);
+  const restoreInput = document.getElementById("restoreInput");
+  if(restoreInput) restoreInput.addEventListener("change", (e)=>{
+    const file = e.target.files[0];
+    if(!file) return;
+    const reader = new FileReader();
+    reader.onload = ()=>{
+      try{
+        const parsed = JSON.parse(reader.result);
+        if(!parsed.books || !parsed.members || !parsed.transactions) throw new Error("Not a valid backup file.");
+        confirmAction("Restoring will replace all current data with this backup. Continue?", ()=>{
+          DB = Object.assign(defaultData(), parsed, {settings:Object.assign(defaultData().settings, parsed.settings||{})});
+          saveData(); applyBranding(); toast("Backup restored."); render();
+        });
+      }catch(err){ toast("That file doesn't look like a valid backup."); }
+    };
+    reader.readAsText(file);
+  });
+  const resetBtn = document.getElementById("resetBtn");
+  if(resetBtn) resetBtn.addEventListener("click", ()=>{
+    confirmAction("This will permanently erase all books, members and transaction history on this device. Continue?", ()=>{
+      DB = defaultData(); saveData(); applyBranding(); toast("All data erased."); render();
+    });
+  });
+}
+
+function wireReturnRowButtons(){
+  document.querySelectorAll("[data-return-txn]").forEach(b=>b.addEventListener("click", ()=>{
+    const txn = DB.transactions.find(x=>x.id===b.dataset.returnTxn);
+    const fine = computeFine(txn);
+    openModal("Return book", `
+      <p style="margin-top:0;font-size:13px;">"${escapeHtml(getBook(txn.bookId)?.title||"")}" — ${escapeHtml(getMember(txn.memberId)?.name||"")}</p>
+      <div class="form-grid">
+        <div class="field"><label>Return date</label><input type="date" id="returnDateInput" value="${todayISO()}"></div>
+        <div class="field"><label>Fine due</label><div style="padding-top:8px;font-weight:700;color:${fine>0?'var(--danger)':'var(--green)'};">${money(fine)}</div></div>
+      </div>
+      ${fine>0 ? `<label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:13px;"><input type="checkbox" id="finePaidCheck"> Fine collected now</label>` : ""}
+      <div class="form-actions"><button class="btn btn-success" id="confirmReturnBtn">Confirm return</button><button class="btn btn-secondary" id="cancelReturnBtn">Cancel</button></div>
+    `);
+    document.getElementById("cancelReturnBtn").onclick = closeModal;
+    document.getElementById("confirmReturnBtn").onclick = ()=>{
+      const rDate = document.getElementById("returnDateInput").value || todayISO();
+      const paidEl = document.getElementById("finePaidCheck");
+      doReturn(txn.id, rDate, paidEl ? paidEl.checked : true);
+      closeModal();
+    };
+  }));
+  document.querySelectorAll("[data-renew-txn]").forEach(b=>b.addEventListener("click", ()=>doRenew(b.dataset.renewTxn)));
+}
+
+function wireReportButtons(){
+  const regFrom = document.getElementById("regFromDate");
+  const regTo = document.getElementById("regToDate");
+  if(regFrom) regFrom.addEventListener("change", (e)=>{
+    window.__regFrom = e.target.value;
+    if(window.__regTo && window.__regTo < window.__regFrom) window.__regTo = window.__regFrom;
+    render();
+  });
+  if(regTo) regTo.addEventListener("change", (e)=>{
+    window.__regTo = e.target.value;
+    if(window.__regFrom && window.__regFrom > window.__regTo) window.__regFrom = window.__regTo;
+    render();
+  });
+  const regTodayBtn = document.getElementById("regTodayBtn");
+  if(regTodayBtn) regTodayBtn.addEventListener("click", ()=>{
+    window.__regFrom = todayISO(); window.__regTo = todayISO(); render();
+  });
+  const printDaily = document.getElementById("printDaily");
+  if(printDaily) printDaily.addEventListener("click", ()=>window.print());
+  const exportDaily = document.getElementById("exportDaily");
+  if(exportDaily) exportDaily.addEventListener("click", ()=>{
+    const from = window.__regFrom || todayISO();
+    const to = window.__regTo || todayISO();
+    const rows = DB.transactions.filter(t=>(t.issueDate>=from && t.issueDate<=to) || (t.returnDate && t.returnDate>=from && t.returnDate<=to));
+    const out = [["Acc No","Title","Member","Issued","Returned","Fine"]].concat(rows.map(t=>{
+      const b=getBook(t.bookId), m=getMember(t.memberId);
+      const issuedInRange = t.issueDate>=from && t.issueDate<=to;
+      const returnedInRange = t.returnDate && t.returnDate>=from && t.returnDate<=to;
+      return [b?.accNo,b?.title,m?.name,issuedInRange?t.issueDate:"",returnedInRange?t.returnDate:"",returnedInRange?t.fine:""];
+    }));
+    const label = from===to ? from : `${from}_to_${to}`;
+    downloadFile(`circulation-register-${label}.csv`, toCSV(out), "text/csv");
+  });
+
+  const printOverdue = document.getElementById("printOverdue");
+  if(printOverdue) printOverdue.addEventListener("click", ()=>window.print());
+  const exportOverdue = document.getElementById("exportOverdue");
+  if(exportOverdue) exportOverdue.addEventListener("click", ()=>{
+    const overdue = DB.transactions.filter(isOverdue);
+    const out = [["Title","Member","Contact","Due date","Days late","Fine so far"]].concat(overdue.map(t=>{
+      const b=getBook(t.bookId), m=getMember(t.memberId);
+      return [b?.title,m?.name,m?.contact,t.dueDate,daysBetween(t.dueDate,todayISO()),computeFine(t)];
+    }));
+    downloadFile(`overdue-report-${todayISO()}.csv`, toCSV(out), "text/csv");
+  });
+
+  const stockYearFilter = document.getElementById("stockYearFilter");
+  if(stockYearFilter) stockYearFilter.addEventListener("change", (e)=>{ window.__stockYearFilter = e.target.value; render(); });
+  const printStock = document.getElementById("printStock");
+  if(printStock) printStock.addEventListener("click", ()=>window.print());
+  const exportStock = document.getElementById("exportStock");
+  if(exportStock) exportStock.addEventListener("click", ()=>{
+    const yf = window.__stockYearFilter || "";
+    const filtered = yf ? DB.books.filter(b=>b.academicYear===yf) : DB.books;
+    const out = [["Acc No","Title","Author","Category","Academic Year","Total","Available","Issued"]].concat(filtered.map(b=>[b.accNo,b.title,b.author,b.category,b.academicYear,b.copies,b.available,b.copies-b.available]));
+    downloadFile(`stock-register-${todayISO()}.csv`, toCSV(out), "text/csv");
+  });
+
+  const memberSelect = document.getElementById("memberHistorySelect");
+  if(memberSelect) memberSelect.addEventListener("change", (e)=>{ window.__memberHistorySel = e.target.value; render(); });
+  const printMemberHistory = document.getElementById("printMemberHistory");
+  if(printMemberHistory) printMemberHistory.addEventListener("click", ()=>window.print());
+}
+
+/* Global search wiring (header, persists across views) */
+document.getElementById("globalSearch").addEventListener("input", (e)=>renderGlobalSearch(e.target.value.trim()));
+document.getElementById("searchResults").addEventListener("click", (e)=>{
+  const bookEl = e.target.closest("[data-goto-book]");
+  const memEl = e.target.closest("[data-goto-member]");
+  if(bookEl){ navigate("catalog"); catalogFilter=""; document.getElementById("searchResults").style.display="none"; document.getElementById("globalSearch").value=""; render(); setTimeout(()=>openBookForm(bookEl.dataset.gotoBook),30); }
+  if(memEl){ navigate("members"); memberFilter=""; document.getElementById("searchResults").style.display="none"; document.getElementById("globalSearch").value=""; render(); setTimeout(()=>openMemberForm(memEl.dataset.gotoMember),30); }
+});
+document.addEventListener("click", (e)=>{
+  if(!e.target.closest(".search-box")) document.getElementById("searchResults").style.display="none";
+});
+
+/* ============================== BRANDING / BOOT ============================== */
+function applyBranding(){
+  document.getElementById("brandName").textContent = DB.settings.collegeName || "Library Manager";
+  document.getElementById("brandSub").textContent = (DB.settings.place||"") + " · AY " + (DB.settings.academicYear||"");
+  document.getElementById("masthCollege").textContent = DB.settings.collegeName || "Library Manager";
+  document.getElementById("masthPlace").textContent = DB.settings.place || "";
+  document.getElementById("masthLib").textContent = (DB.settings.libraryName || "Library").toUpperCase();
+}
+function tickClock(){
+  const d = new Date();
+  document.getElementById("todayLabel").textContent = d.toLocaleDateString("en-IN",{weekday:"short",day:"2-digit",month:"short",year:"numeric"});
+}
+
+/* ============================== PWA: SERVICE WORKER + INSTALL ============================== */
+if("serviceWorker" in navigator){
+  window.addEventListener("load", ()=>{
+    navigator.serviceWorker.register("sw.js").catch(()=>{});
+  });
+}
+
+function isRunningStandalone(){
+  return window.matchMedia && window.matchMedia("(display-mode: standalone)").matches
+    || window.navigator.standalone === true; // iOS Safari
+}
+
+const installBtnEl = document.getElementById("installBtn");
+let deferredInstallPrompt = null;
+
+function setInstallBtnInstalledState(){
+  installBtnEl.textContent = "Installed";
+  installBtnEl.disabled = true;
+}
+
+window.addEventListener("beforeinstallprompt", (e)=>{
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  installBtnEl.textContent = "Install App";
+  installBtnEl.disabled = false;
+});
+
+window.addEventListener("appinstalled", ()=>{
+  deferredInstallPrompt = null;
+  setInstallBtnInstalledState();
+  toast("Installed. Look for it on your home screen / app list.");
+});
+
+function showInstallInstructions(){
+  const ua = navigator.userAgent || "";
+  const isAndroid = /Android/i.test(ua);
+  const isIOS = /iPhone|iPad|iPod/i.test(ua);
+  openModal("Install this app", `
+    <p style="margin-top:0;font-size:13px;color:var(--ink-soft);">
+      Installing puts a normal app icon on your desktop or phone, and lets it open
+      in its own window/offline — there's nothing to download from a store.
+    </p>
+    <div class="idx-card">
+      <strong style="font-size:13px;">On a computer (Chrome / Edge)</strong>
+      <p style="font-size:12.5px;margin:6px 0 0;">Click the install icon (&#x2295;) at the right end of the address bar,
+      or open the browser menu (&#8942;) and choose <em>"Install Library Manager..."</em>.</p>
+    </div>
+    <div class="idx-card">
+      <strong style="font-size:13px;">On Android (Chrome)</strong>
+      <p style="font-size:12.5px;margin:6px 0 0;">Tap the menu (&#8942;) at the top right and choose
+      <em>"Install app"</em> or <em>"Add to Home screen"</em>.</p>
+    </div>
+    <div class="idx-card">
+      <strong style="font-size:13px;">On iPhone / iPad (Safari)</strong>
+      <p style="font-size:12.5px;margin:6px 0 0;">Tap the Share icon, then
+      <em>"Add to Home Screen"</em>.</p>
+    </div>
+    <p style="font-size:11.5px;color:var(--ink-soft);margin-bottom:0;">
+      ${isAndroid? "You're on Android — the Android steps above apply here." :
+        isIOS? "You're on an iPhone/iPad — the Safari steps above apply here." :
+        "You're on a desktop browser — the computer steps above apply here."}
+      If you don't see an install option, the app may already be installed, or your
+      browser may not support installing — Chrome and Edge work most reliably.
+    </p>
+  `);
+}
+
+installBtnEl.addEventListener("click", async ()=>{
+  if(isRunningStandalone()){ setInstallBtnInstalledState(); return; }
+  if(deferredInstallPrompt){
+    deferredInstallPrompt.prompt();
+    const choice = await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt = null;
+    if(choice && choice.outcome === "accepted"){ setInstallBtnInstalledState(); }
+    return;
+  }
+  showInstallInstructions();
+});
+
+if(isRunningStandalone()) setInstallBtnInstalledState();
+
+document.getElementById("saveBtn").addEventListener("click", downloadBackupNow);
+
+applyBranding();
+tickClock();
+render();
+</script>
+</body>
+</html>
